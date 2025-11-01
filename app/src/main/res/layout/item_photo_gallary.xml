@@ -1,0 +1,25 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/relCardView"
+    android:orientation="vertical"
+    android:background="@drawable/background_border1"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <ImageView
+        android:id="@+id/img"
+        android:adjustViewBounds="true"
+        android:scaleType="centerCrop"
+        android:layout_margin="3dp"
+        android:layout_width="match_parent"
+        android:layout_height="200dp" />
+
+    <ImageView
+        android:id="@+id/imgDelete"
+        android:layout_width="25dp"
+        android:layout_height="25dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginRight="6dp"
+        android:layout_alignParentRight="true"
+        android:src="@drawable/ic_delete"
+         />
+
+</RelativeLayout>

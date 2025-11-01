@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#4382D1</color>
+    <color name="colorPrimaryDark">#4382D1</color>
+    <color name="black">#000000</color>
+    <color name="colorAccent">#4382D1</color>
+    <color name="white">#ffffff</color>
+    <color name="btn_color">#FF5722</color>
+    <color name="btn_pressed">#f42534</color>
+    <color name="text">#494949</color>
+    <color name="login_bg">#3c4b60</color>
+    <color name="yellow">#FFFF00</color>
+    <color name="red">#E8221C</color>
+    <color name="gray">#e9e9e9</color>
+    <color name="gray1">#eee</color>
+    <color name="bg">#36454e</color>
+    <color name="line">#3e4f68</color>
+
+
+    <color name="grey_background">#F4F4F4</color>
+    <color name="login_page_border">#CFC7C7</color>
+    <color name="red_transperant">#50000000</color>
+    <color name="bottom_text_blue">#4183D2</color>
+    <color name="colorDarkGrayH">#666666</color>
+    <color name="colorDarkBlue">#26243A</color>
+
+</resources>

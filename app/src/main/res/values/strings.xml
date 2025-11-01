@@ -1,0 +1,175 @@
+<resources>
+    <string name="app_name">Leader Pare-brise</string>
+    <string name="login">Connexion </string>
+    <string name="hint_name"> Identifiant </string>
+    <string name="hint_password"> Mot de passe </string>
+    <!--<string name="google_api_key">AIzaSyAGD5-zRbkrhfXHWubFghoCM1JX2jS4xAc</string>-->
+    <string name="google_android_map_api_key">AIzaSyAGD5-zRbkrhfXHWubFghoCM1JX2jS4xAc</string>
+    <string name="req_password">Demande </string>
+    <string name="wrong_email">Email invalide</string>
+    <string name="email_not_found"> Cet email n\'existe pas dans notre base de donn </string>
+    <string name="input"> Nom et mot de passe sont requis </string>
+    <string name="error"> Mauvais nom ou mot de passe </string>
+    <string name="change"> Changement de Pare Brise </string>
+    <string name="success">Succès </string>
+
+    <string name="requesting"> Demandant…</string>
+    <string name="email"> Email </string>
+    <string name="forgot">J\'ai perdu mon mot de passe </string>
+    <string name="step1"> Je suis en approche</string>
+    <string name="step2"> Je suis Sur place</string>
+    <string name="step3">Commencer l\'intervention</string>
+    <string name="step4">Terminer l\'intervention</string><!--Fin de l\'intervention-->
+    <string name="step5">Intervention terminée</string><!--Intervention finalisée-->
+    <string name="step1Mission">Commencer la mission</string>
+    <string name="step2Mission">Terminer Mission</string><!--Intervention finalisée-->
+    <string name="step3Mission">Mission terminée</string><!--Intervention finalisée-->
+    <string name="aid"> Aide </string>
+    <string name="time"> Temps restant</string>
+    <string name="km"> Kilomètres </string>
+    <string name="newDate"> Date suivante CT </string>
+    <string name="slope"> Rapports de pente </string>
+    <string name="comment"> Commentaire </string>
+    <string name="fuel"> Carburant </string>
+    <string name="send"> Envoyer </string>
+    <string name="cancel"> Annuler </string>
+    <string name="dialog_header">Veuillez entrer les valeurs avant le début des travaux</string>
+    <string name="no_data">Il n\'y a pas d\'intervention pour aujourd\'hui, vous pouvez rafraîchir la page en slidant vers le bas pour mettre à jour </string>
+    <string name="logging_in">Se connecter… </string>
+    <string name="date"> Date </string>
+    <string name="Model"> Model </string>
+    <string name="immatriculation"> Immatriculation </string>
+    <string name="loading">chargement…</string>
+    <string name="copyright"> Copyright © 2017 Leader Pare-brise. Tous droits réservés</string>
+    <string name="Waiting">En attente</string>
+    <string name="In_progress">En cours</string>
+    <string name="Terminée">Terminée</string>
+
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <!--<string name="login"> Login </string>-->
+    <!--<string name="hint_name"> Name </string>-->
+    <!--<string name="hint_password"> Password </string>-->
+    <!--<string name="success"> Success </string>-->
+    <!--<string name="date"> Date </string>-->
+    <!--<string name="change"> Change Pare Brise </string>-->
+    <!--<string name="no_data"> There is no appointment for today </string>-->
+    <!--<string name="input"> Name and Password are required  </string>-->
+    <!--<string name="error"> Wrong Name or Password </string>-->
+    <!--<string name="step1">I am approaching</string>-->
+    <!--<string name="step2"> I am at the spot </string>-->
+    <!--<string name="step3"> Intervention complete </string>-->
+    <!--<string name="km"> Kilometres </string>-->
+    <!--<string name="fuel"> Fuel </string>-->
+    <!--<string name="send"> Send </string>-->
+    <!--<string name="empty"> </string>string-->
+    <!--<string name="cancel"> Cancel </string>-->
+    <!--<string name="dialog_header"> Please enter the values ​​before the start of the work </string>-->
+    <!--<string name="aid"> Help </string>-->
+    <!--<string name="time"> Time Remaining </string>-->
+    <!--<string name="logging_in"> Logging in… </string>-->
+    <!--<string name="copyright"> Copyright © 2017 Leader Pare-brise. Tous droits réservés</string>-->
+    <!--<string name="loading">Loading…</string>-->
+
+    <string name="Close">Fermer</string>
+    <string name="Parts">Type</string>
+    <string name="Undo">Annuler</string>
+    <string name="Redo">Refaire</string>
+    <string name="Apply">Enreg</string>
+
+
+    <!--Bottom Bar-->
+    <string name="calender">Missions</string><!--&#160;&#160;&#160;-->
+    <string name="map">Carte</string>
+    <string name="faq">FAQ</string>
+    <string name="info">Info</string>
+    <string name="profile">  Compte</string>
+    <string name="profile1">Compte</string>
+
+    <string name="Course">Missions</string>
+    <string name="Mauvaise_note">Mauvaise note</string>
+    <string name="etoiles">5 étoiles</string>
+
+    <string name="Previous">Préc</string>
+    <string name="Next">Suiv</string>
+    <string name="Clear">Effacer</string>
+    <string name="Submit">Soumettre</string>
+    <string name="Choose_Image">Choisir une image</string>
+    <string name="You_declare_to_accept_the_general_conditions_of_sale_as_well_as_our_policy_of_storage_of_personal_data">Vous déclarez accepter les conditions générales de vente ainsi que notre politique de stockage des données personnelles</string>
+    <string name="general_conditions">Vous déclarez accepter les  <a href="https://www.leaderparebrise.fr/conditions-generales-vente/">conditions générales</a> de vente ainsi que notre politique de stockage des données personnelles</string>
+
+    <string name="Collect_green_card">Doit récupérer Carte verte</string>
+    <string name="Recover_driving_license">Doit récupérer Carte grise</string>
+    <string name="Recover_technical_control">Doit récupérer un autre document</string>
+    <string name="Recover_various_documents">Doit récupérer un Paiement</string>
+    <string name="Call_insurance">Doit appeller assurance</string>
+    <string name="Signature_du_client">Signature du client</string>
+    <string name="document_verification">vérification de document</string>
+
+    <!--Profile-->
+    <string name="hint_firstname">Prénom</string>
+    <string name="hint_lastname">Nom</string>
+    <string name="hint_user_email">Email</string>
+    <string name="profile_change_password">Changer mon mot de passe</string>
+
+    <!--Change Password-->
+    <string name="title_change_password">Changer mot de passe</string>
+    <string name="old_password">Ancien mot de passe</string>
+    <string name="new_password">Nouveau mot de passe</string>
+    <string name="confirm_password">Confirmer mot de passe</string>
+
+    <string name="gps_network_not_enabled">Vos paramètres de localisation sont désactivés. \ Veuillez activer l'emplacement pour utiliser cette application.</string><!--Your Locations Settings is set to OFF.\nPlease Enable Location to use this app.-->
+    <string name="open_location_settings">Les paramètres de localisation</string><!--Location Settings-->
+
+    <string name="Confirm_you_start_the_mission">Confirmez-vous commencer la mission?</string>
+    <string name="Do_you_confirm_that_you_have_all_the_necessary_parts_for_the_procedure">Confirmez-vous avoir l\'ensemble des pièces nécessaires à l\'intervention ?</string>
+    <string name="Are_you_sure_you_want_to_validate_this_step">Etes-vous certain de vouloir valider cette étape ?</string>
+    <string name="Are_you_sure_you_want_to_logout">Etes-vous certain de vouloir vous déconnecter ?</string>
+    <string name="Do_you_confirm_that_you_have_completed_this_intervention">Confirmez-vous avoir terminé cette intervention ?</string>
+    <string name="Step4_message">Intervention terminée et enregistrée</string>
+    <string name="Do_you_confirm_that_you_have_completed_this_mission">Confirmez-vous que vous avez terminé cette mission ?</string>
+    <string name="Step2Mission_message">Mission terminée et enregistrée</string>
+    <string name="terms_and_conditions">condition générales</string>
+
+    <!--<string name="lorem_ipsum">-->
+        <!--Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has-->
+        <!--been the industry\'s standard dummy text ever since the 1500s, when an unknown printer took-->
+        <!--a galley of type and scrambled it to make a type specimen book. It has survived not only-->
+        <!--five centuries, but also the leap into electronic typesetting, remaining essentially-->
+        <!--unchanged. It was popularised in the 1960s with the release of Letraset sheets-->
+        <!--containing Lorem Ipsum passages, and more recently with desktop publishing software like-->
+        <!--Aldus PageMaker including versions of Lorem Ipsum.\n\nIt is a long established fact that a reader will be distracted by the readable content of a-->
+        <!--page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less-->
+        <!--normal distribution of letters, as opposed to using Content here, content here, making it-->
+        <!--look like readable English. Many desktop publishing packages and web page editors now use-->
+        <!--Lorem Ipsum as their default model text, and a search for lorem ipsum will uncover many-->
+        <!--web sites still in their infancy. Various versions have evolved over the years, sometimes by-->
+        <!--accident, sometimes on purpose (injected humour and the like).\n\nContrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of-->
+        <!--classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock,-->
+        <!--a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure-->
+        <!--Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the-->
+        <!--word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from s-->
+        <!--ections 1.10.32 and 1.10.33 of "de Finibus Bonorum et Malorum" (The Extremes of Good and-->
+        <!--Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very-->
+        <!--popular during the Renaissance. The first line of Lorem Ipsum, "Lorem ipsum dolor sit amet..",-->
+        <!--comes from a line in section 1.10.32.-->
+
+        <!--The standard chunk of Lorem Ipsum used since the 1500s is reproduced below for those interested. Sections 1.10.32 and 1.10.33 from "de Finibus Bonorum et Malorum" by Cicero are also reproduced in their exact original form, accompanied by English versions from the 1914 translation by H. Rackham.-->
+    <!--</string>-->
+
+
+    <string name="camera">Caméra</string>
+    <string name="select_photo">Choisir une photo</string>
+    <string name="choose_from_gallery">Choisir parmi la galerie</string>
+    <string name="intervention_cannot_be_started_because_one_intervention_is_already_started">
+        Une intervention est déjà en cours, veuillez la finaliser avant d\'en commencer une autre
+    </string>
+
+    <string name="Document_non_disponible">Document non disponible</string>
+    <string name="enter_reviews">Entrer les avis</string>
+    <string name="Submit_Rates_Review">Envoyer votre avis</string>
+    <string name="please_enter_the_email_id">s\'il vous plaît entrer l\'email id.</string>
+    <string name="Please_enter_password">S\'il vous plaît entrer mot de passe.</string>
+    <string name="Please_check_your_internet_connection">Aucune connexion disponible</string>
+
+</resources>

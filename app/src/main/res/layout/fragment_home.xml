@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:id="@+id/navigation_header_container"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@color/colorAccent"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/header"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:layout_centerInParent="true"
+            android:text="pommy"
+            android:textAllCaps="true"
+            android:textColor="@color/white"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:gravity="center_vertical"/>
+    </RelativeLayout>
+
+    <android.support.v7.widget.RecyclerView
+        android:id="@+id/rv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        android:layout_below="@+id/navigation_header_container"
+        tools:listitem="@layout/adapter_layout"
+        tools:itemCount="1"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:scrollbars="none"
+        android:layout_below="@+id/rv">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <android.support.v4.widget.SwipeRefreshLayout
+                android:id="@+id/swipe_refresh_layout"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <android.support.v7.widget.RecyclerView
+                    android:id="@+id/rv1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/tvCategories1"
+                    android:visibility="invisible"
+                    android:paddingBottom="10dp"
+                    tools:listitem="@layout/adapter_jobs_new"
+                    tools:visibility="visible"
+                    tools:itemCount="1"/>
+            </android.support.v4.widget.SwipeRefreshLayout>
+
+
+           <!-- <TextView
+                android:id="@+id/tvCategories2"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:text="Categories2"
+                android:layout_below="@+id/rv1"
+                android:background="@color/common_google_signin_btn_text_light_default"
+                android:gravity="center_vertical"
+                android:paddingLeft="20dp"
+                android:textSize="18sp"
+                android:textColor="@color/white"
+                android:visibility="gone"/>
+
+            <android.support.v7.widget.RecyclerView
+                android:id="@+id/rv2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tvCategories2"
+                android:visibility="invisible"
+                android:paddingBottom="10dp"
+                tools:listitem="@layout/adapter_jobs_new"
+                tools:visibility="visible"
+                tools:itemCount="1"/>
+
+
+            <TextView
+                android:id="@+id/tvCategories3"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:text="Categories3"
+                android:layout_below="@+id/rv1"
+                android:background="@color/common_google_signin_btn_text_light_default"
+                android:gravity="center_vertical"
+                android:paddingLeft="20dp"
+                android:textSize="18sp"
+                android:textColor="@color/white"
+                android:visibility="gone"/>
+
+            <android.support.v7.widget.RecyclerView
+                android:id="@+id/rv3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tvCategories2"
+                android:visibility="invisible"
+                android:paddingBottom="10dp"
+                tools:listitem="@layout/adapter_jobs_new"
+                tools:visibility="visible"
+                tools:itemCount="1"/>
+
+            <TextView
+                android:id="@+id/tvCategories4"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:text="Categories2"
+                android:layout_below="@+id/rv1"
+                android:background="@color/common_google_signin_btn_text_light_default"
+                android:gravity="center_vertical"
+                android:paddingLeft="20dp"
+                android:textSize="18sp"
+                android:textColor="@color/white"
+                android:visibility="gone"/>
+
+            <android.support.v7.widget.RecyclerView
+                android:id="@+id/rv4"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tvCategories2"
+                android:visibility="invisible"
+                android:paddingBottom="10dp"
+                tools:listitem="@layout/adapter_jobs_new"
+                tools:visibility="visible"
+                tools:itemCount="1"/>
+-->
+        </LinearLayout>
+
+
+
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/error"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_marginEnd="15dp"
+        android:layout_marginStart="15dp"
+        android:background="@drawable/background_border1"
+        android:padding="8dp"
+        android:gravity="center"
+        android:text=""
+        android:textColor="@color/red_transperant"
+        android:textSize="18sp"
+        android:visibility="visible" />
+
+    <TextView
+        android:id="@+id/loading"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:text="@string/loading"
+        android:textColor="@color/colorAccent"
+        android:textSize="24sp"
+        android:visibility="invisible" />
+
+</RelativeLayout>
