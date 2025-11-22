@@ -1,14 +1,14 @@
 package com.mobin.mobil.leaderparebrise.adapters
 
-import android.support.v4.app.Fragment
-import android.support.v4.app.FragmentManager
-import android.support.v4.app.FragmentStatePagerAdapter
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentStatePagerAdapter
 import com.mobin.mobil.leaderparebrise.subcontrollers.*
 
 /**
  * Created by macbook on 26/12/2017.
  */
-class TabsAdapter(fm: FragmentManager?) : FragmentStatePagerAdapter(fm) {
+class TabsAdapter(fm: FragmentManager) : FragmentStatePagerAdapter(fm) {
 
     override fun getItem(position: Int): Fragment {
         val baseFragment: BaseFragment

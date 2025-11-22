@@ -7,14 +7,16 @@ import android.content.SharedPreferences
 import android.os.Bundle
 import android.os.Handler
 import android.preference.PreferenceManager
-import android.support.v4.app.Fragment
-import android.support.v4.widget.SwipeRefreshLayout
+import androidx.fragment.app.Fragment
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import android.util.DisplayMetrics
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.leaderparebrise.R
+import com.leaderparebrise.databinding.AdapterStepsBinding
+import com.leaderparebrise.databinding.FragmentHomeBinding
 import com.mobin.mobil.leaderparebrise.DataBase.DatabaseHandler
 import com.mobin.mobil.leaderparebrise.adapters.BaseRecyclerAdaper
 import com.mobin.mobil.leaderparebrise.adapters.DatesAdapter
@@ -25,7 +27,6 @@ import com.mobin.mobil.leaderparebrise.controllers.JobDetailActivity
 import com.mobin.mobil.leaderparebrise.model.PlumberCalendar
 import com.mobin.mobil.leaderparebrise.model.PlumberJobs
 import com.mobin.mobil.leaderparebrise.utils.SLeekUI
-import kotlinx.android.synthetic.main.fragment_home.*
 import java.text.SimpleDateFormat
 import java.util.*
 import com.mobin.mobil.leaderparebrise.controllers.JobDetailActivityMission
@@ -34,6 +35,7 @@ import com.mobin.mobil.leaderparebrise.model.beanJobs
 import com.mobin.mobil.leaderparebrise.utils.DownloadPDFTask
 import com.mobin.mobil.leaderparebrise.utils.Util
 import okhttp3.*
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
 import java.io.File
 
 
@@ -43,6 +45,9 @@ import java.io.File
  * create an instance of this fragment.
  */
 class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRefreshListener, /*OnStepCompleteListener, OnDocumentUploadListener,*/ OnUploadIntervationLocalDBListener, OnMissionStepCompleteListener,OnUploadMissionLocalDBListener {
+
+    private var _binding: FragmentHomeBinding? = null
+    private val binding get() = _binding!!
 
     var prefUpdate: SharedPreferences?=null;
     var handler: Handler?=null
@@ -61,12 +66,13 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,savedInstanceState: Bundle?): View? {
         // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_home, container, false)
+        _binding = FragmentHomeBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        SLeekUI.initRecyclerView(activity,rv, false)
-        SLeekUI.initRecyclerView(activity,rv1, true)
+        SLeekUI.initRecyclerView(activity,binding.rv, false)
+        SLeekUI.initRecyclerView(activity,binding.rv1, true)
 
         Log.e("call onViewCreated","1");
         Util.isAPIRefreshHomePage = false
@@ -109,7 +115,7 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
         val currentDayOfWeek = localCalendar.get(Calendar.DAY_OF_WEEK)
 
         val frenchDate = dateFormat.format(currentTimeC.time)//27 mai 2018
-        header.text = SLeekUI.capWordFirstLetter(frenchDate)
+        binding.header.text = SLeekUI.capWordFirstLetter(frenchDate)
         for (i in 0..13)
         {
             if (i == 0) {
@@ -167,15 +173,15 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
         list?.get(lastCheckedPosition)?.isSelected = true
 
         val adapter = DatesAdapter(activity,list)
-        rv.adapter = adapter
-        swipe_refresh_layout.setOnRefreshListener(this);
+        binding.rv.adapter = adapter
+        binding.swipeRefreshLayout.setOnRefreshListener(this);
 
 
         hitListingAPI(lastCheckedPosition)
 
-        swipe_refresh_layout.post(object:Runnable {
+        binding.swipeRefreshLayout.post(object:Runnable {
             override fun run() {
-                swipe_refresh_layout.setRefreshing(false)
+                binding.swipeRefreshLayout.setRefreshing(false)
                // onRefresh();
             }
         });
@@ -202,15 +208,15 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
 
     private fun hitListingAPI(position: Int)
     {
-        if(loading != null)
+        if(binding.loading != null)
         {
-            loading.visibility = View.VISIBLE
+            binding.loading.visibility = View.VISIBLE
         }
 
-        swipe_refresh_layout.setRefreshing(true);
-        swipe_refresh_layout.visibility= View.GONE
-        rv1.visibility = View.GONE
-        error.visibility = View.INVISIBLE
+        binding.swipeRefreshLayout.setRefreshing(true);
+        binding.swipeRefreshLayout.visibility= View.GONE
+        binding.rv1.visibility = View.GONE
+        binding.error.visibility = View.INVISIBLE
         Util.selectedDate = list!![position].selectedDate
 
         onRefresh();
@@ -241,7 +247,7 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
                 isDataSuccess(arrJobsLocalData);
             }else
             {
-                swipe_refresh_layout.setRefreshing(false);
+                binding.swipeRefreshLayout.setRefreshing(false);
                 isDataFail();
             }
 
@@ -351,26 +357,26 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
 
     private fun isDataSuccess(plumberJobs: List<beanJobs>?)
     {
-        if(loading != null)
+        if(binding.loading != null)
         {
-            loading.visibility = View.INVISIBLE
+            binding.loading.visibility = View.INVISIBLE
         }
 
         try {
-            swipe_refresh_layout.setRefreshing(false);
+            binding.swipeRefreshLayout.setRefreshing(false);
 
             if (plumberJobs != null && plumberJobs.size > 0)
             {
-                swipe_refresh_layout.visibility= View.VISIBLE
-                this.error.visibility = View.GONE
-                rv1.visibility = View.GONE
+                binding.swipeRefreshLayout.visibility= View.VISIBLE
+                binding.error.visibility = View.GONE
+                binding.rv1.visibility = View.GONE
                 updateUI(plumberJobs)
             } else {
 
-                error.visibility = View.VISIBLE
-                swipe_refresh_layout.visibility= View.VISIBLE
-                rv1.visibility = View.GONE
-                this.error.setText(R.string.no_data)
+                binding.error.visibility = View.VISIBLE
+                binding.swipeRefreshLayout.visibility= View.VISIBLE
+                binding.rv1.visibility = View.GONE
+                binding.error.setText(R.string.no_data)
             }
         }catch (e: Exception)
         {
@@ -381,16 +387,16 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
     private fun isDataFail()
     {
         try {
-            if(loading != null)
+            if(binding.loading != null)
             {
-                loading.visibility = View.INVISIBLE
+                binding.loading.visibility = View.INVISIBLE
             }
 
-            swipe_refresh_layout.setRefreshing(false);
-            swipe_refresh_layout.visibility= View.VISIBLE
-            rv1.visibility = View.GONE
-            this.error.visibility = View.VISIBLE
-            this.error.setText(R.string.no_data)
+            binding.swipeRefreshLayout.setRefreshing(false);
+            binding.swipeRefreshLayout.visibility= View.VISIBLE
+            binding.rv1.visibility = View.GONE
+            binding.error.visibility = View.VISIBLE
+            binding.error.setText(R.string.no_data)
 
         }catch (e: Exception)
         {
@@ -403,9 +409,9 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
     {
         val adapter = JobsAdapter(plumberJobs)
 
-        swipe_refresh_layout.visibility= View.VISIBLE
-        rv1.visibility = View.VISIBLE
-        rv1.adapter = adapter
+        binding.swipeRefreshLayout.visibility= View.VISIBLE
+        binding.rv1.visibility = View.VISIBLE
+        binding.rv1.adapter = adapter
 
         adapter.setOnItemClickListener(object : BaseRecyclerAdaper.OnListClickListener
         {
@@ -611,50 +617,51 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
 
         if(totalStepsComplited.equals("1"))
         {
-            builder.addFormDataPart("starting_step",startingSteps)
-            builder.addFormDataPart("total_completed_step",totalStepsComplited)
-            builder.addFormDataPart("step1_lat_long",objJobSingleModel?.step1)
-            builder.addFormDataPart("steps1_times",objJobSingleModel?.steps1_times)
+            builder.addFormDataPart("starting_step",startingSteps ?: "")
+            builder.addFormDataPart("total_completed_step",totalStepsComplited ?: "")
+            builder.addFormDataPart("step1_lat_long",objJobSingleModel?.step1 ?: "")
+            builder.addFormDataPart("steps1_times",objJobSingleModel?.steps1_times ?: "")
 
-            builder.addFormDataPart("id_customer_activities", objJobSingleModel?.id)
-            builder.addFormDataPart("dossier_id", objJobSingleModel?.dossier_id)
-            builder.addFormDataPart("technician_id", objJobSingleModel?.technician_id)
+            builder.addFormDataPart("id_customer_activities", objJobSingleModel?.id ?: "")
+            builder.addFormDataPart("dossier_id", objJobSingleModel?.dossier_id ?: "")
+            builder.addFormDataPart("technician_id", objJobSingleModel?.technician_id ?: "")
         }else if(totalStepsComplited.equals("2"))
         {
-            builder.addFormDataPart("starting_step",startingSteps)
-            builder.addFormDataPart("total_completed_step",totalStepsComplited)
-            builder.addFormDataPart("step1_lat_long",objJobSingleModel?.step1)
-            builder.addFormDataPart("step2_lat_long",objJobSingleModel?.step2)
-            builder.addFormDataPart("steps1_times",objJobSingleModel?.steps1_times)
-            builder.addFormDataPart("steps2_times",objJobSingleModel?.steps2_times)
-            builder.addFormDataPart("id_customer_activities", objJobSingleModel?.id)
-            builder.addFormDataPart("dossier_id", objJobSingleModel?.dossier_id)
-            builder.addFormDataPart("technician_id", objJobSingleModel?.technician_id)
+            builder.addFormDataPart("starting_step",startingSteps ?: "")
+            builder.addFormDataPart("total_completed_step",totalStepsComplited ?: "")
+            builder.addFormDataPart("step1_lat_long",objJobSingleModel?.step1 ?: "")
+            builder.addFormDataPart("step2_lat_long",objJobSingleModel?.step2 ?: "")
+            builder.addFormDataPart("steps1_times",objJobSingleModel?.steps1_times ?: "")
+            builder.addFormDataPart("steps2_times",objJobSingleModel?.steps2_times ?: "")
+            builder.addFormDataPart("id_customer_activities", objJobSingleModel?.id ?: "")
+            builder.addFormDataPart("dossier_id", objJobSingleModel?.dossier_id ?: "")
+            builder.addFormDataPart("technician_id", objJobSingleModel?.technician_id ?: "")
 
         }else if(totalStepsComplited.equals("3"))
         {
-            builder.addFormDataPart("starting_step",startingSteps)
-            builder.addFormDataPart("total_completed_step",totalStepsComplited)
-            builder.addFormDataPart("step1_lat_long",objJobSingleModel?.step1)
-            builder.addFormDataPart("step2_lat_long",objJobSingleModel?.step2)
-            builder.addFormDataPart("step3_lat_long",objJobSingleModel?.step3)
-            builder.addFormDataPart("steps1_times",objJobSingleModel?.steps1_times)
-            builder.addFormDataPart("steps2_times",objJobSingleModel?.steps2_times)
-            builder.addFormDataPart("steps3_times",objJobSingleModel?.steps3_times)
+            builder.addFormDataPart("starting_step",startingSteps ?: "")
+            builder.addFormDataPart("total_completed_step",totalStepsComplited ?: "")
+            builder.addFormDataPart("step1_lat_long",objJobSingleModel?.step1 ?: "")
+            builder.addFormDataPart("step2_lat_long",objJobSingleModel?.step2 ?: "")
+            builder.addFormDataPart("step3_lat_long",objJobSingleModel?.step3 ?: "")
+            builder.addFormDataPart("steps1_times",objJobSingleModel?.steps1_times ?: "")
+            builder.addFormDataPart("steps2_times",objJobSingleModel?.steps2_times ?: "")
+            builder.addFormDataPart("steps3_times",objJobSingleModel?.steps3_times ?: "")
 
-            builder.addFormDataPart("id_customer_activities", objJobSingleModel?.id)
-            builder.addFormDataPart("dossier_id", objJobSingleModel?.dossier_id)
-            builder.addFormDataPart("technician_id", objJobSingleModel?.technician_id)
-            builder.addFormDataPart("kilometre", objJobSingleModel?.km)
+            builder.addFormDataPart("id_customer_activities", objJobSingleModel?.id ?: "")
+            builder.addFormDataPart("dossier_id", objJobSingleModel?.dossier_id ?: "")
+            builder.addFormDataPart("technician_id", objJobSingleModel?.technician_id ?: "")
+            builder.addFormDataPart("kilometre", objJobSingleModel?.km ?: "")
             builder.addFormDataPart("fuel", "")
-            builder.addFormDataPart("ct_date", objJobSingleModel?.sarvay_date)
-            builder.addFormDataPart("comment", objJobSingleModel?.comment)
+            builder.addFormDataPart("ct_date", objJobSingleModel?.sarvay_date ?: "")
+            builder.addFormDataPart("comment", objJobSingleModel?.comment ?: "")
 
             val fileDamgeImage = File(objJobSingleModel?.damge_image.toString())
-            builder.addFormDataPart("repair_img", fileDamgeImage.getName(), RequestBody.create(MediaType.parse("multipart/form-data"), fileDamgeImage))
+            builder.addFormDataPart("repair_img", fileDamgeImage.getName(), RequestBody.create("multipart/form-data".toMediaTypeOrNull(), fileDamgeImage))
 
             val fileSignatureImage = File(objJobSingleModel?.is_signature_image.toString())
-            builder.addFormDataPart("signature_img", fileSignatureImage.getName(), RequestBody.create(MediaType.parse("multipart/form-data"), fileSignatureImage))
+            builder.addFormDataPart("signature_img", fileSignatureImage.getName(), RequestBody.create(
+                "multipart/form-data".toMediaTypeOrNull(), fileSignatureImage))
 
 
             //------------------------------
@@ -665,10 +672,11 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
                 val strImageArray = objJobSingleModel?.getDamge_image_arr().toString().trim()
                 var elephantList = Arrays.asList(strImageArray?.split((",")))
                 val arrfilePath = elephantList.get(0)
-                for (i in 0 until arrfilePath.size)
-                {
-                    val filePath = arrfilePath.get(i).toString()
-                    filePathRepair.add(filePath)
+                arrfilePath?.let {
+                    for (i in 0 until it.size) {
+                        val filePath = arrfilePath.get(i).toString()
+                        filePathRepair.add(filePath)
+                    }
                 }
 
             }
@@ -676,7 +684,7 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
             for (i in 0 until filePathRepair.size)
             {
                 val file = File(filePathRepair.get(i))
-                builder.addFormDataPart("car_damage_images[]", file.getName(), RequestBody.create(MediaType.parse("multipart/form-data"), file))
+                builder.addFormDataPart("car_damage_images[]", file.getName(), RequestBody.create("multipart/form-data".toMediaTypeOrNull(), file))
             }
 
             //------------------------------
@@ -692,7 +700,7 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
                 val file = File(objJobSingleModel?.doc_image1.toString())
                 val strEextension = Util.getFileExtension(file);
                 val filename = "Green_Card_" + System.currentTimeMillis() + "." + strEextension
-                builder.addFormDataPart("verification_images[]", filename, RequestBody.create(MediaType.parse("multipart/form-data"), file))
+                builder.addFormDataPart("verification_images[]", filename, RequestBody.create("multipart/form-data".toMediaTypeOrNull(), file))
             }
             if (! objJobSingleModel?.doc_image2.equals(""))
             {
@@ -701,7 +709,7 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
                 val file = File(objJobSingleModel?.doc_image2.toString())
                 val strEextension = Util.getFileExtension(file);
                 val filename = "Gray_Card_" + System.currentTimeMillis() + "." + strEextension
-                builder.addFormDataPart("verification_images[]", filename, RequestBody.create(MediaType.parse("multipart/form-data"), file))
+                builder.addFormDataPart("verification_images[]", filename, RequestBody.create("multipart/form-data".toMediaTypeOrNull(), file))
             }
             if (! objJobSingleModel?.doc_image3.equals(""))
             {
@@ -710,7 +718,7 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
                 val file = File(objJobSingleModel?.doc_image3.toString())
                 val strEextension = Util.getFileExtension(file);
                 val filename = "Another_Document_" + System.currentTimeMillis() + "." + strEextension
-                builder.addFormDataPart("verification_images[]", filename, RequestBody.create(MediaType.parse("multipart/form-data"), file))
+                builder.addFormDataPart("verification_images[]", filename, RequestBody.create("multipart/form-data".toMediaTypeOrNull(), file))
             }
             if (! objJobSingleModel?.doc_image4.equals(""))
             {
@@ -719,7 +727,7 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
                 val file = File(objJobSingleModel?.doc_image4.toString())
                 val strEextension = Util.getFileExtension(file);
                 val filename = "Payment_" + System.currentTimeMillis() + "." + strEextension
-                builder.addFormDataPart("verification_images[]", filename, RequestBody.create(MediaType.parse("multipart/form-data"), file))
+                builder.addFormDataPart("verification_images[]", filename, RequestBody.create("multipart/form-data".toMediaTypeOrNull(), file))
             }
 
 //            for (i in 0 until filePathsDocImage.size)
@@ -734,32 +742,33 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
 
         }else if(totalStepsComplited.equals("4"))
         {
-            builder.addFormDataPart("starting_step",startingSteps)
-            builder.addFormDataPart("total_completed_step",totalStepsComplited)
-            builder.addFormDataPart("step1_lat_long",objJobSingleModel?.step1)
-            builder.addFormDataPart("step2_lat_long",objJobSingleModel?.step2)
-            builder.addFormDataPart("step3_lat_long",objJobSingleModel?.step3)
-            builder.addFormDataPart("step4_lat_long",objJobSingleModel?.step4)
-            builder.addFormDataPart("last_step_comment", objJobSingleModel?.last_step_comment)
-            builder.addFormDataPart("steps1_times",objJobSingleModel?.steps1_times)
-            builder.addFormDataPart("steps2_times",objJobSingleModel?.steps2_times)
-            builder.addFormDataPart("steps3_times",objJobSingleModel?.steps3_times)
-            builder.addFormDataPart("steps4_times",objJobSingleModel?.steps4_times)
-            builder.addFormDataPart("review",objJobSingleModel?.steps4_reviews)
-            builder.addFormDataPart("rating",objJobSingleModel?.steps4_rate)
+            builder.addFormDataPart("starting_step",startingSteps ?: "")
+            builder.addFormDataPart("total_completed_step",totalStepsComplited ?: "")
+            builder.addFormDataPart("step1_lat_long",objJobSingleModel?.step1 ?: "")
+            builder.addFormDataPart("step2_lat_long",objJobSingleModel?.step2 ?: "")
+            builder.addFormDataPart("step3_lat_long",objJobSingleModel?.step3 ?: "")
+            builder.addFormDataPart("step4_lat_long",objJobSingleModel?.step4 ?: "")
+            builder.addFormDataPart("last_step_comment", objJobSingleModel?.last_step_comment ?: "")
+            builder.addFormDataPart("steps1_times",objJobSingleModel?.steps1_times ?: "")
+            builder.addFormDataPart("steps2_times",objJobSingleModel?.steps2_times ?: "")
+            builder.addFormDataPart("steps3_times",objJobSingleModel?.steps3_times ?: "")
+            builder.addFormDataPart("steps4_times",objJobSingleModel?.steps4_times ?: "")
+            builder.addFormDataPart("review",objJobSingleModel?.steps4_reviews ?: "")
+            builder.addFormDataPart("rating",objJobSingleModel?.steps4_rate ?: "")
 
-            builder.addFormDataPart("id_customer_activities", objJobSingleModel?.id)
-            builder.addFormDataPart("dossier_id", objJobSingleModel?.dossier_id)
-            builder.addFormDataPart("technician_id", objJobSingleModel?.technician_id)
-            builder.addFormDataPart("kilometre", objJobSingleModel?.km)
+            builder.addFormDataPart("id_customer_activities", objJobSingleModel?.id ?: "")
+            builder.addFormDataPart("dossier_id", objJobSingleModel?.dossier_id ?: "")
+            builder.addFormDataPart("technician_id", objJobSingleModel?.technician_id ?: "")
+            builder.addFormDataPart("kilometre", objJobSingleModel?.km ?: "")
             builder.addFormDataPart("fuel", "")
-            builder.addFormDataPart("ct_date", objJobSingleModel?.sarvay_date)
-            builder.addFormDataPart("comment", objJobSingleModel?.comment)
+            builder.addFormDataPart("ct_date", objJobSingleModel?.sarvay_date ?: "")
+            builder.addFormDataPart("comment", objJobSingleModel?.comment ?: "")
             val fileDamgeImage = File(objJobSingleModel?.damge_image.toString())
-            builder.addFormDataPart("repair_img", fileDamgeImage.getName(), RequestBody.create(MediaType.parse("multipart/form-data"), fileDamgeImage))
+            builder.addFormDataPart("repair_img", fileDamgeImage.getName(), RequestBody.create("multipart/form-data".toMediaTypeOrNull(), fileDamgeImage))
 
             val fileSignatureImage = File(objJobSingleModel?.is_signature_image.toString())
-            builder.addFormDataPart("signature_img", fileSignatureImage.getName(), RequestBody.create(MediaType.parse("multipart/form-data"), fileSignatureImage))
+            builder.addFormDataPart("signature_img", fileSignatureImage.getName(), RequestBody.create(
+                "multipart/form-data".toMediaTypeOrNull(), fileSignatureImage))
 
 
             //------------------------------
@@ -770,10 +779,11 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
                 val strImageArray = objJobSingleModel?.getDamge_image_arr().toString().trim()
                 var elephantList = Arrays.asList(strImageArray?.split((",")))
                 val arrfilePath = elephantList.get(0)
-                for (i in 0 until arrfilePath.size)
-                {
-                    val filePath = arrfilePath.get(i).toString()
-                    filePathRepair.add(filePath)
+                arrfilePath?.let {
+                    for (i in 0 until it.size) {
+                        val filePath = arrfilePath.get(i).toString()
+                        filePathRepair.add(filePath)
+                    }
                 }
 
             }
@@ -781,7 +791,7 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
             for (i in 0 until filePathRepair.size)
             {
                 val file = File(filePathRepair.get(i))
-                builder.addFormDataPart("car_damage_images[]", file.getName(), RequestBody.create(MediaType.parse("multipart/form-data"), file))
+                builder.addFormDataPart("car_damage_images[]", file.getName(), RequestBody.create("multipart/form-data".toMediaTypeOrNull(), file))
             }
 
             //------------------------------
@@ -824,7 +834,7 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
                 val file = File(objJobSingleModel?.doc_image1.toString())
                 val strEextension = Util.getFileExtension(file);
                 val filename = "Green_Card_" + System.currentTimeMillis() + "." + strEextension
-                builder.addFormDataPart("verification_images[]", filename, RequestBody.create(MediaType.parse("multipart/form-data"), file))
+                builder.addFormDataPart("verification_images[]", filename, RequestBody.create("multipart/form-data".toMediaTypeOrNull(), file))
             }
             if (! objJobSingleModel?.doc_image2.equals(""))
             {
@@ -833,7 +843,7 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
                 val file = File(objJobSingleModel?.doc_image2.toString())
                 val strEextension = Util.getFileExtension(file);
                 val filename = "Gray_Card_" + System.currentTimeMillis() + "." + strEextension
-                builder.addFormDataPart("verification_images[]", filename, RequestBody.create(MediaType.parse("multipart/form-data"), file))
+                builder.addFormDataPart("verification_images[]", filename, RequestBody.create("multipart/form-data".toMediaTypeOrNull(), file))
             }
             if (! objJobSingleModel?.doc_image3.equals(""))
             {
@@ -842,7 +852,7 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
                 val file = File(objJobSingleModel?.doc_image3.toString())
                 val strEextension = Util.getFileExtension(file);
                 val filename = "Another_Document_" + System.currentTimeMillis() + "." + strEextension
-                builder.addFormDataPart("verification_images[]", filename, RequestBody.create(MediaType.parse("multipart/form-data"), file))
+                builder.addFormDataPart("verification_images[]", filename, RequestBody.create("multipart/form-data".toMediaTypeOrNull(), file))
             }
             if (! objJobSingleModel?.doc_image4.equals(""))
             {
@@ -851,7 +861,7 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
                 val file = File(objJobSingleModel?.doc_image4.toString())
                 val strEextension = Util.getFileExtension(file);
                 val filename = "Payment_" + System.currentTimeMillis() + "." + strEextension
-                builder.addFormDataPart("verification_images[]", filename, RequestBody.create(MediaType.parse("multipart/form-data"), file))
+                builder.addFormDataPart("verification_images[]", filename, RequestBody.create("multipart/form-data".toMediaTypeOrNull(), file))
             }
 
 
@@ -867,10 +877,11 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
                 val strImageArray = objJobSingleModel?.last_step_image.toString().trim()
                 var elephantList = Arrays.asList(strImageArray?.split((",")))
                 val arrfilePath = elephantList.get(0)
-                for (i in 0 until arrfilePath.size)
-                {
-                    val filePath = arrfilePath.get(i).toString()
-                    lastStepImageRepair.add(filePath)
+                arrfilePath?.let {
+                    for (i in 0 until it.size) {
+                        val filePath = arrfilePath.get(i).toString()
+                        lastStepImageRepair.add(filePath)
+                    }
                 }
 
             }
@@ -878,7 +889,7 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
             for (i in 0 until lastStepImageRepair.size)
             {
                 val file = File(lastStepImageRepair.get(i))
-                builder.addFormDataPart("last_step_img[]", file.getName(), RequestBody.create(MediaType.parse("multipart/form-data"), file))
+                builder.addFormDataPart("last_step_img[]", file.getName(), RequestBody.create("multipart/form-data".toMediaTypeOrNull(), file))
             }
 
             //------------------------------
@@ -957,22 +968,22 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
 
         if(totalStepsComplited.equals("1"))
         {
-            builder.addFormDataPart("starting_step",startingSteps)
-            builder.addFormDataPart("total_completed_step",totalStepsComplited)
-            builder.addFormDataPart("step1_lat_long",objJobSingleModel?.step1)
-            builder.addFormDataPart("steps1_times",objJobSingleModel?.steps1_times)
-            builder.addFormDataPart("appointment_id", objJobSingleModel?.id)
-            builder.addFormDataPart("technician_id", objJobSingleModel?.technician_id)
+            builder.addFormDataPart("starting_step",startingSteps ?: "")
+            builder.addFormDataPart("total_completed_step",totalStepsComplited ?: "")
+            builder.addFormDataPart("step1_lat_long",objJobSingleModel?.step1 ?: "")
+            builder.addFormDataPart("steps1_times",objJobSingleModel?.steps1_times ?: "")
+            builder.addFormDataPart("appointment_id", objJobSingleModel?.id ?: "")
+            builder.addFormDataPart("technician_id", objJobSingleModel?.technician_id ?: "")
         }else if(totalStepsComplited.equals("2"))
         {
-            builder.addFormDataPart("starting_step",startingSteps)
-            builder.addFormDataPart("total_completed_step",totalStepsComplited)
-            builder.addFormDataPart("step1_lat_long",objJobSingleModel?.step1)
-            builder.addFormDataPart("step2_lat_long",objJobSingleModel?.step2)
-            builder.addFormDataPart("steps1_times",objJobSingleModel?.steps1_times)
-            builder.addFormDataPart("steps2_times",objJobSingleModel?.steps2_times)
-            builder.addFormDataPart("appointment_id", objJobSingleModel?.id)
-            builder.addFormDataPart("technician_id", objJobSingleModel?.technician_id)
+            builder.addFormDataPart("starting_step",startingSteps ?: "")
+            builder.addFormDataPart("total_completed_step",totalStepsComplited ?: "")
+            builder.addFormDataPart("step1_lat_long",objJobSingleModel?.step1 ?: "")
+            builder.addFormDataPart("step2_lat_long",objJobSingleModel?.step2 ?: "")
+            builder.addFormDataPart("steps1_times",objJobSingleModel?.steps1_times ?: "")
+            builder.addFormDataPart("steps2_times",objJobSingleModel?.steps2_times ?: "")
+            builder.addFormDataPart("appointment_id", objJobSingleModel?.id ?: "")
+            builder.addFormDataPart("technician_id", objJobSingleModel?.technician_id ?: "")
 
             //------------------------------
 
@@ -982,10 +993,11 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
                 val strImageArray = objJobSingleModel?.mission_images.toString().trim()
                 var elephantList = Arrays.asList(strImageArray?.split((",")))
                 val arrfilePath = elephantList.get(0)
-                for (i in 0 until arrfilePath.size)
-                {
-                    val filePath = arrfilePath.get(i).toString()
-                    fileMissionImage.add(filePath)
+                arrfilePath?.let {
+                    for (i in 0 until it.size) {
+                        val filePath = arrfilePath.get(i).toString()
+                        fileMissionImage.add(filePath)
+                    }
                 }
 
             }
@@ -993,7 +1005,7 @@ class HomeFragment : BaseFragment(), OnListingListener, SwipeRefreshLayout.OnRef
             for (i in 0 until fileMissionImage.size)
             {
                 val file = File(fileMissionImage.get(i))
-                builder.addFormDataPart("mission_images[]", file.getName(), RequestBody.create(MediaType.parse("multipart/form-data"), file))
+                builder.addFormDataPart("mission_images[]", file.getName(), RequestBody.create("multipart/form-data".toMediaTypeOrNull(), file))
             }
 
         }

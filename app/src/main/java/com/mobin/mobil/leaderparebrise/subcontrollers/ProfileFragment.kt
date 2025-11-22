@@ -5,12 +5,11 @@ import android.app.AlertDialog
 import android.content.DialogInterface
 import android.content.Intent
 import android.os.Bundle
-import android.support.v4.app.Fragment
+import androidx.fragment.app.Fragment
 import android.view.*
 import com.leaderparebrise.R
 import com.mobin.mobil.leaderparebrise.helpers.AppPersistence
-import kotlinx.android.synthetic.main.fragment_profile.*
-import android.widget.*
+import com.leaderparebrise.databinding.FragmentProfileBinding
 import com.mobin.mobil.leaderparebrise.controllers.ChangePassword
 import com.mobin.mobil.leaderparebrise.controllers.LoginActivity
 import com.mobin.mobil.leaderparebrise.helpers.AppPersistence.logoutUser
@@ -24,28 +23,35 @@ import com.mobin.mobil.leaderparebrise.utils.Util
  */
 class ProfileFragment : BaseFragment() {
 
+    private var _binding: FragmentProfileBinding? = null
+    private val binding get() = _binding!!
+
     override fun update(data: Bundle) {
 
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
+        _binding = FragmentProfileBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         // Inflate the layout for this fragment
-        val view = inflater.inflate(R.layout.fragment_profile, container, false)
+//        val view = inflater.inflate(R.layout.fragment_profile, container, false)
+//
+//        val img_more = view.findViewById<ImageView>(R.id.img_more)
+//        val tvChangePassword = view.findViewById<TextView>(R.id.tvChangePassword)
+//        val tvCurrentLatLong = view.findViewById<TextView>(R.id.tvCurrentLatLong)
 
-        val img_more = view.findViewById<ImageView>(R.id.img_more)
-        val tvChangePassword = view.findViewById<TextView>(R.id.tvChangePassword)
-        val tvCurrentLatLong = view.findViewById<TextView>(R.id.tvCurrentLatLong)
+        binding.tvCurrentLatLong.setText("Current Latitude= "+Util.currentLatitude+"\nCurrent Longitude= "+Util.currentLongitude)
 
-        tvCurrentLatLong.setText("Current Latitude= "+Util.currentLatitude+"\nCurrent Longitude= "+Util.currentLongitude)
-
-        tvChangePassword.setOnClickListener {
+        binding.tvChangePassword.setOnClickListener {
             val intentLogin = Intent(getMainActivity(), ChangePassword::class.java)
             startActivity(intentLogin)
         }
 
-        img_more.setOnClickListener {
+        binding.imgMore.setOnClickListener {
 
 //
 //            val builder = AlertDialog.Builder(activity)
@@ -68,31 +74,24 @@ class ProfileFragment : BaseFragment() {
 
             val alertDialogBuilder = AlertDialog.Builder(activity)
             alertDialogBuilder.setTitle(getResources().getString(R.string.app_name))
-                    .setMessage(resources.getString(R.string.Are_you_sure_you_want_to_logout))
-                    .setCancelable(false)
-                    .setPositiveButton("Déconnexion", DialogInterface.OnClickListener { dialog, id ->
-                        logoutUser(activity)
-                        val intentLogin = Intent(getMainActivity(), LoginActivity::class.java)
-                        startActivity(intentLogin)
-                        getMainActivity().finish()
-                    })
-                    .setNegativeButton(getResources().getString(R.string.cancel), DialogInterface.OnClickListener { dialog, id -> dialog.dismiss() })
+                .setMessage(resources.getString(R.string.Are_you_sure_you_want_to_logout))
+                .setCancelable(false)
+                .setPositiveButton("Déconnexion", DialogInterface.OnClickListener { dialog, id ->
+                    logoutUser(activity)
+                    val intentLogin = Intent(getMainActivity(), LoginActivity::class.java)
+                    startActivity(intentLogin)
+                    getMainActivity().finish()
+                })
+                .setNegativeButton(getResources().getString(R.string.cancel), DialogInterface.OnClickListener { dialog, id -> dialog.dismiss() })
 
             val alertDialog = alertDialogBuilder.create()
             alertDialog.show()
         }
 
-        return view
-    }
-
-    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        edtFirstName.setText(AppPersistence.first_name)
-        edtLastName.setText(AppPersistence.last_name)
+        binding.edtFirstName.setText(AppPersistence.first_name)
+        binding.edtLastName.setText(AppPersistence.last_name)
         //role.setText(AppPersistence.role)
-        email.setText(AppPersistence.email)
-
-
-
+        binding.email.setText(AppPersistence.email)
     }
 
     companion object {

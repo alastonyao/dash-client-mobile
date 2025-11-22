@@ -1,7 +1,7 @@
 package com.mobin.mobil.leaderparebrise.api;
 
 import android.content.Context;
-import android.support.annotation.NonNull;
+import androidx.annotation.NonNull;
 import android.util.Log;
 
 import com.google.gson.Gson;
@@ -32,15 +32,22 @@ import com.mobin.mobil.leaderparebrise.model.User;
 import java.io.IOException;
 import java.lang.annotation.Annotation;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 import okhttp3.MultipartBody;
+import okhttp3.OkHttpClient;
 import okhttp3.ResponseBody;
+import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Converter;
 import retrofit2.Response;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
+
+import okhttp3.OkHttpClient;
+import okhttp3.logging.HttpLoggingInterceptor;
+import java.util.concurrent.TimeUnit;
 
 
 /**
@@ -49,36 +56,43 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public final class APIMobil {
     //public static final String baseURL = "https://admin.leaderparebrise.fr/wp-json/";
-    public static final String baseURL = "https://dev.leaderparebrise.fr/wp-json/";
+    public static final String baseURL = "https://dash.centralparebrise.fr/wp-json/";
 
-    public static final String TermsConditionsURL="https://www.leaderparebrise.fr/wp-json/wp/v2/pages/3045";
+    public static final String TermsConditionsURL="https://dash.centralparebrise.fr/wp-json/wp/v2/pages/3045";
 
     private static Retrofit retrofit;
 
     private APIMobil() {
     }
 
+    // N'oubliez pas les imports
+
+
+
     public static API getAPI() {
-
-//
-//        OkHttpClient client = new OkHttpClient.Builder()
-//                .connectTimeout(60, TimeUnit.SECONDS).readTimeout(60, TimeUnit.SECONDS).build();
-
-
         if (retrofit == null) {
 
+            // 1. Créer l'intercepteur de logging
+            HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor();
+            loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BODY); // Affiche les en-têtes et le corps
 
-//            Gson gson = new GsonBuilder()
-//                    .setLenient().create();
+            // 2. Construire un OkHttpClient en ajoutant l'intercepteur
+            OkHttpClient okHttpClient = new OkHttpClient.Builder()
+                    .addInterceptor(loggingInterceptor) // <-- LA LIGNE MAGIQUE
+                    .connectTimeout(60, TimeUnit.SECONDS)
+                    .readTimeout(60, TimeUnit.SECONDS)
+                    .build();
 
             retrofit = new Retrofit.Builder()
                     .baseUrl(baseURL)
+                    .client(okHttpClient) // <-- ASSOCIER LE CLIENT À RETROFIT
                     .addConverterFactory(GsonConverterFactory.create())
                     .build();
         }
 
         return retrofit.create(API.class);
     }
+
 
 
     //    public static void getJobListings(Context context, String[] data, final OnListingListener listener) {
@@ -138,7 +152,8 @@ public final class APIMobil {
     public static void getListing(final String strDate, final OnListingListener listener)
     {
         //String strDAte="2018/05/18";
-        String url = baseURL + "rdv/v1/getall/"+strDate;
+
+        String url = baseURL + "rdv/v1/getall/"+strDate+"?w=w&u=2652";
         Log.i("getListingURL", url);
         Log.i("tokan", AppPersistence.token);
         getAPI().getListing(AppPersistence.token, url).enqueue(new Callback<PlumberCalendar>() {

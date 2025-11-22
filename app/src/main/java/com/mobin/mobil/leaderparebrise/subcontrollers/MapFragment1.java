@@ -9,9 +9,9 @@ import android.content.SharedPreferences;
 import android.location.Location;
 import android.os.Bundle;
 import android.preference.PreferenceManager;
-import android.support.annotation.NonNull;
-import android.support.annotation.Nullable;
-import android.support.v7.widget.RecyclerView;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.recyclerview.widget.RecyclerView;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -24,6 +24,7 @@ import com.google.android.gms.maps.CameraUpdate;
 import com.google.android.gms.maps.CameraUpdateFactory;
 import com.google.android.gms.maps.GoogleMap;
 import com.google.android.gms.maps.OnMapReadyCallback;
+import com.google.android.gms.maps.SupportMapFragment;
 import com.google.android.gms.maps.model.BitmapDescriptorFactory;
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.gms.maps.model.LatLngBounds;
@@ -138,7 +139,8 @@ public class MapFragment1 extends BaseFragment implements OnMapReadyCallback,OnL
 		super.onViewCreated(view, savedInstanceState);
 
 		if (BaseActivity.hasLocationPermission(getMainActivity())) {
-			getMainActivity().setMapUI(this, this, R.id.map);
+			SupportMapFragment mapFragment = (SupportMapFragment) getChildFragmentManager().findFragmentById(R.id.map);
+			mapFragment.getMapAsync(this);
 		}
 		header=(TextView) view.findViewById(R.id.header);
 		rvCalander=(RecyclerView)view.findViewById(R.id.rv);
@@ -196,7 +198,7 @@ public class MapFragment1 extends BaseFragment implements OnMapReadyCallback,OnL
 	public void enableLocation()
 	{
 		if (BaseActivity.hasLocationPermission(getMainActivity()))
-			googleMap.isMyLocationEnabled();
+			googleMap.setMyLocationEnabled(true);
 	}
 
 

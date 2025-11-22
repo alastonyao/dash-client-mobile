@@ -5,25 +5,27 @@ import android.text.InputType
 import android.view.View.GONE
 import android.widget.Toast
 import com.leaderparebrise.R
+import com.leaderparebrise.databinding.ActivityLoginBinding
 import com.mobin.mobil.leaderparebrise.api.APIMobil
 import com.mobin.mobil.leaderparebrise.interfaces.OnEmailRequestListener
 import com.mobin.mobil.leaderparebrise.utils.SLeekUI
 import com.mobin.mobil.leaderparebrise.utils.SLeekUI.updateUI
-import kotlinx.android.synthetic.main.activity_login.*
 
 class ForgotPasswordActivity : BaseActivity() {
+
+    private val binding by lazy { ActivityLoginBinding.inflate(layoutInflater) }
 
     private fun recoverPassword(email: String) {
 
 
-        SLeekUI.updateUI(login, R.string.requesting, R.string.req_password)
+        SLeekUI.updateUI(binding.login, R.string.requesting, R.string.req_password)
         APIMobil.forgotPassword(object : OnEmailRequestListener {
 
             override fun onForgotPasswordApiResponse(message: String) {
                 if (message.contains("Erreur"))
-                    updateUI(login, R.string.email_not_found, R.string.req_password)
+                    updateUI(binding.login, R.string.email_not_found, R.string.req_password)
                 else
-                    updateUI(login, message.replace("\u00E0", ""), R.string.req_password)
+                    updateUI(binding.login, message.replace("\u00E0", ""), R.string.req_password)
             }
 
 
@@ -31,9 +33,9 @@ class ForgotPasswordActivity : BaseActivity() {
     }
 
     override fun setEvents() {
-        login.setOnClickListener {
+        binding.login.setOnClickListener {
 
-            val email = name.text.toString()
+            val email = binding.name.text.toString()
             if (SLeekUI.isValidEmail(email)) {
                 recoverPassword(email)
             } else
@@ -43,20 +45,20 @@ class ForgotPasswordActivity : BaseActivity() {
 
     override fun initViews() {
 
-        name.inputType = InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
-        name.hint = getString(R.string.email)
+        binding.name.inputType = InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS
+        binding.name.hint = getString(R.string.email)
 
-        label1.setImageResource(R.drawable.email)
-        input2.visibility = GONE
-        fp.visibility = GONE
-        login.setText(R.string.req_password)
+        binding.label1.setImageResource(R.drawable.email)
+        binding.input2.visibility = GONE
+        binding.fp.visibility = GONE
+        binding.login.setText(R.string.req_password)
 
     }
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
-        setContentView(R.layout.activity_login)
         super.onCreate(savedInstanceState)
+        setContentView(binding.root)
     }
 
     override fun onResume() {

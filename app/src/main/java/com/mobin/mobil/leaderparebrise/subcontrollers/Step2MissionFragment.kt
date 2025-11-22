@@ -4,15 +4,15 @@ package com.mobin.mobil.leaderparebrise.subcontrollers
 import android.app.AlertDialog
 import android.content.DialogInterface
 import android.os.Bundle
-import android.support.v4.app.Fragment
+import androidx.fragment.app.Fragment
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.leaderparebrise.R
+import com.leaderparebrise.databinding.AdapterStepsBinding
 import com.mobin.mobil.leaderparebrise.controllers.JobDetailActivity
 import com.mobin.mobil.leaderparebrise.controllers.JobDetailActivityMission
-import kotlinx.android.synthetic.main.adapter_steps.*
 
 
 /**
@@ -21,6 +21,10 @@ import kotlinx.android.synthetic.main.adapter_steps.*
  * create an instance of this fragment.
  */
 class Step2MissionFragment : BaseFragment() {
+
+    private var _binding: AdapterStepsBinding? = null
+    private val binding get() = _binding!!
+
     override fun update(data: Bundle) {
         TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
     }
@@ -28,31 +32,31 @@ class Step2MissionFragment : BaseFragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.adapter_steps, container, false)
+        _binding = AdapterStepsBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 
-        name.setText(R.string.step2Mission)
+        binding.name.setText(R.string.step2Mission)
         //name.setBackgroundColor(resources.getColor(R.color.red))
 
-        help.visibility = View.GONE
-        no.text = "2"
+        binding.help.visibility = View.GONE
+        binding.no.text = "2"
 
         val step1 = Integer.parseInt(JobDetailActivityMission.plumberJobs.getCurrent_steps())//current_steps=1
         if (step1 > 1)
         {
-            root.getChildAt(1).setEnabled(false);
+            binding.root.getChildAt(1).setEnabled(false);
         }
 
-        help.setOnClickListener {
+        binding.help.setOnClickListener {
             val data = Bundle()
             data.putInt("step", 2)
             BaseFragment.faq?.update(data)
             getJobDetailMissionActivity().onBackPressed()
         }
-        root.getChildAt(1).setOnClickListener(object : View.OnClickListener {
+        binding.root.getChildAt(1).setOnClickListener(object : View.OnClickListener {
 
             override fun onClick(p0: View?)
             {
@@ -66,7 +70,7 @@ class Step2MissionFragment : BaseFragment() {
                             {
                                 dialog1, id ->
                                 val s = getString(R.string.step2Mission) + "..."
-                                name.text = s
+                                binding.name.text = s
 
                                 getJobDetailMissionActivity().hitSteps2FinishApi(2)
                                 p0!!.isEnabled = false

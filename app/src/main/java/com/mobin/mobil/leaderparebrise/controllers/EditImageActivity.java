@@ -16,10 +16,10 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.preference.PreferenceManager;
 import android.provider.MediaStore;
-import android.support.annotation.NonNull;
-import android.support.design.widget.Snackbar;
-import android.support.v4.app.FragmentActivity;
-import android.support.v7.app.AlertDialog;
+import androidx.annotation.NonNull;
+import com.google.android.material.snackbar.Snackbar;
+import androidx.fragment.app.FragmentActivity;
+import androidx.appcompat.app.AlertDialog;
 import android.util.Log;
 import android.view.View;
 import android.view.Window;
@@ -39,7 +39,7 @@ import com.nostra13.universalimageloader.core.DisplayImageOptions;
 import com.nostra13.universalimageloader.core.ImageLoader;
 import com.nostra13.universalimageloader.core.ImageLoaderConfiguration;
 import com.nostra13.universalimageloader.core.assist.ImageScaleType;
-import com.theartofdev.edmodo.cropper.CropImage;
+//import com.theartofdev.edmodo.cropper.CropImage;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -366,83 +366,70 @@ public class EditImageActivity extends FragmentActivity implements View.OnClickL
 
     @Override
     public void onClick(View view) {
-        switch (view.getId()) {
-            case R.id.imgUndo:
-                if (!mPhotoEditor.isCacheEmpty()) {
-                    mPhotoEditor.undo();
-                }
-                break;
+        if (view.getId() == R.id.imgUndo) {
+            if (!mPhotoEditor.isCacheEmpty()) {
+                mPhotoEditor.undo();
+            }
+        } else if (view.getId() == R.id.imgRedo) {
+            if (!mPhotoEditor.isCacheEmpty()) {
+                mPhotoEditor.redo();
+            }
+        } else if (view.getId() == R.id.imgSave) {
+            if (!mPhotoEditor.isCacheEmpty()) {
+                //Toast.makeText(EditImageActivity.this,"Comming soon",Toast.LENGTH_LONG).show();
+                saveImage();
+            }
+        } else if (view.getId() == R.id.imgClose) {
+//            if (!mPhotoEditor.isCacheEmpty()) {
+            AlertDialog.Builder builder1 = new AlertDialog.Builder(EditImageActivity.this);
+            builder1.setMessage("Voulez-vous enregistrer vos modifications ou le supprimer?");
+            builder1.setCancelable(true);
 
-            case R.id.imgRedo:
-                if (!mPhotoEditor.isCacheEmpty()) {
-                    mPhotoEditor.redo();
-                }
-                break;
-
-            case R.id.imgSave:
-                if (!mPhotoEditor.isCacheEmpty())
+            builder1.setPositiveButton("Retirer",new DialogInterface.OnClickListener()
+            {
+                public void onClick(DialogInterface dialog, int id)
                 {
-                    //Toast.makeText(EditImageActivity.this,"Comming soon",Toast.LENGTH_LONG).show();
-                    saveImage();
+                    dialog.cancel();
+                    try
+                    {
+                        Bitmap carIcon = BitmapFactory.decodeResource(getResources(), R.drawable.car_no_options);
+                        mPhotoEditorView.getSource().setImageBitmap(carIcon);
+                        SelectedImageURI="";
+                        PackageActivity1.imgSelectedCarImage.setImageBitmap(carIcon);
+                        PackageActivity1.checkBoxSkipimage.setClickable(true);
+
+                        PackageActivity1.plumberJobsSession.setDamge_image("");
+                        PackageActivity1.plumberJobsSession.setDamge_image_arr("");
+                        db.updateSessionJobs(PackageActivity1.plumberJobsSession);
+
+                        onBackPressed();
+                        finish();
+
+                    } catch (Exception e)
+                    {
+
+                    }
+
                 }
-                break;
+            });
+            builder1.setNegativeButton("sauvegarder",new DialogInterface.OnClickListener()
+            {
+                public void onClick(DialogInterface dialog, int id)
+                {
+                    dialog.cancel();
+                    saveImage();
+                    //showSaveDialog();
+                }
+            });
 
-            case R.id.imgClose:
-//                if (!mPhotoEditor.isCacheEmpty())
-//                {
-                    AlertDialog.Builder builder1 = new AlertDialog.Builder(EditImageActivity.this);
-                    builder1.setMessage("Voulez-vous enregistrer vos modifications ou le supprimer?");
-                    builder1.setCancelable(true);
+            AlertDialog alert11 = builder1.create();
+            alert11.show();
 
-                    builder1.setPositiveButton("Retirer",new DialogInterface.OnClickListener()
-                    {
-                        public void onClick(DialogInterface dialog, int id)
-                        {
-                            dialog.cancel();
-                            try
-                            {
-                                Bitmap carIcon = BitmapFactory.decodeResource(getResources(), R.drawable.car_no_options);
-                                mPhotoEditorView.getSource().setImageBitmap(carIcon);
-                                SelectedImageURI="";
-                                PackageActivity1.imgSelectedCarImage.setImageBitmap(carIcon);
-                                PackageActivity1.checkBoxSkipimage.setClickable(true);
-
-                                PackageActivity1.plumberJobsSession.setDamge_image("");
-                                PackageActivity1.plumberJobsSession.setDamge_image_arr("");
-                                db.updateSessionJobs(PackageActivity1.plumberJobsSession);
-
-                                onBackPressed();
-                                finish();
-
-                            } catch (Exception e)
-                            {
-
-                            }
-
-                        }
-                    });
-                    builder1.setNegativeButton("sauvegarder",new DialogInterface.OnClickListener()
-                    {
-                        public void onClick(DialogInterface dialog, int id)
-                        {
-                            dialog.cancel();
-                            saveImage();
-                            //showSaveDialog();
-                        }
-                    });
-
-                    AlertDialog alert11 = builder1.create();
-                    alert11.show();
-
-//                } else {
-//                    onBackPressed();
-//                }
-                break;
-
-            case R.id.imgSticker:
-                mStickerBSFragment.show(getSupportFragmentManager(), mStickerBSFragment.getTag());
-                break;
-
+//            } else {
+//                onBackPressed();
+//            }
+        } else if (view.getId() == R.id.imgSticker) {
+            mStickerBSFragment.show(getSupportFragmentManager(), mStickerBSFragment.getTag());
         }
     }
 
@@ -455,7 +442,7 @@ public class EditImageActivity extends FragmentActivity implements View.OnClickL
                 + System.currentTimeMillis() + ".png");
         try {
             file.createNewFile();
-            mPhotoEditor.saveImage(file.getAbsolutePath(), new PhotoEditor.OnSaveListener() {
+            mPhotoEditor.saveAsFile(file.getAbsolutePath(), new PhotoEditor.OnSaveListener() {
                 @Override
                 public void onSuccess(@NonNull String imagePath) {
                     hideLoading();

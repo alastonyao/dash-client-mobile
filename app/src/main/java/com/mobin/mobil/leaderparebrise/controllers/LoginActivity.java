@@ -16,12 +16,12 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.preference.PreferenceManager;
 import android.provider.Settings;
-import android.support.annotation.NonNull;
-import android.support.design.widget.Snackbar;
-import android.support.design.widget.TextInputLayout;
-import android.support.v4.app.ActivityCompat;
-import android.support.v4.content.LocalBroadcastManager;
-import android.support.v7.app.AppCompatActivity;
+import androidx.annotation.NonNull;
+import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.textfield.TextInputLayout;
+import androidx.core.app.ActivityCompat;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
+import androidx.appcompat.app.AppCompatActivity;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.View;
@@ -60,7 +60,7 @@ public class LoginActivity extends AppCompatActivity implements OnLoginListener 
     public SharedPreferences prefUpdate;
 
     int PERMISSION_ALL = 1;
-    String[] PERMISSIONS = {Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.CALL_PHONE,Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.CAMERA};
+    String[] PERMISSIONS = {Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.CALL_PHONE,Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.CAMERA, Manifest.permission.POST_NOTIFICATIONS};
 
     private BroadcastReceiver mRegistrationBroadcastReceiver;
 
@@ -81,11 +81,11 @@ public class LoginActivity extends AppCompatActivity implements OnLoginListener 
         inputLayoutPassword = findViewById(R.id.inputLayoutPassword);
 
 
-        if(APIMobil.baseURL.contains("dev"))
-        {
-            etName.setText("dp.patel123@gmail.com");
-            etPass.setText("Deven@123");
-        }
+//        if(APIMobil.baseURL.contains("dev"))
+//        {
+//            etName.setText("technicien-test@centraleparebrise.fr");
+//            etPass.setText("1cBSNuYlu!@tMh)9p*bT9fwR");
+//        }
 
         if(!hasPermissions(this, PERMISSIONS)){
             ActivityCompat.requestPermissions(this, PERMISSIONS, PERMISSION_ALL);

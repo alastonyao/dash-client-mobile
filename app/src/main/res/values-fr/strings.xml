@@ -51,7 +51,7 @@ chargement…</string>
     <string name="new_password">Nouveau mot de passe</string>
     <string name="confirm_password">Confirmer mot de passe</string>
 
-    <string name="gps_network_not_enabled">Vos paramètres de localisation sont désactivés. \ Veuillez activer l'emplacement pour utiliser cette application.</string><!--Your Locations Settings is set to OFF.\nPlease Enable Location to use this app.-->
+    <string name="gps_network_not_enabled">Vos paramètres de localisation sont désactivés. Veuillez activer l\'emplacement pour utiliser cette application.</string><!--Your Locations Settings is set to OFF.\nPlease Enable Location to use this app.-->
     <string name="open_location_settings">Les paramètres de localisation</string><!--Location Settings-->
 
     <string name="Confirm_you_start_the_mission">Confirmez-vous commencer la mission?</string>

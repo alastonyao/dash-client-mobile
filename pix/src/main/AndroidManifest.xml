@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.fxn.pix">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
@@ -14,7 +13,7 @@
             android:screenOrientation="portrait"
             android:name="com.fxn.pix.Pix"
             android:noHistory="true"
-            android:theme="@style/PixAppTheme"></activity>
+            android:theme="@style/PixAppTheme" />
     </application>
 
 </manifest>

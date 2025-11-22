@@ -2,13 +2,14 @@ package com.mobin.mobil.leaderparebrise.subcontrollers
 
 
 import android.os.Bundle
-import android.support.v4.app.Fragment
+import androidx.fragment.app.Fragment
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import com.leaderparebrise.R
+import com.leaderparebrise.databinding.FragmentFaqBinding
 import com.mobin.mobil.leaderparebrise.adapters.BaseRecyclerAdaper
 import com.mobin.mobil.leaderparebrise.adapters.FAQAdapter1
 import com.mobin.mobil.leaderparebrise.adapters.GeneralViewHolder
@@ -18,8 +19,6 @@ import com.mobin.mobil.leaderparebrise.interfaces.OnFAQsListingListener
 import com.mobin.mobil.leaderparebrise.model.Answer
 import com.mobin.mobil.leaderparebrise.model.Question
 import com.mobin.mobil.leaderparebrise.utils.SLeekUI
-import kotlinx.android.synthetic.main.activity_main.*
-import kotlinx.android.synthetic.main.fragment_faq.*
 
 
 /**
@@ -28,6 +27,9 @@ import kotlinx.android.synthetic.main.fragment_faq.*
  * create an instance of this fragment.
  */
 class FAQFragment : BaseFragment(), OnFAQsListingListener, BaseRecyclerAdaper.OnListClickListener {
+
+    private var _binding: FragmentFaqBinding? = null
+    private val binding get() = _binding!!
 
     override fun onItemClick(generalViewHolder: GeneralViewHolder?, position: Int) {
 
@@ -76,7 +78,7 @@ class FAQFragment : BaseFragment(), OnFAQsListingListener, BaseRecyclerAdaper.On
     private var questions: MutableList<Question>? = null
 
     override fun update(data: Bundle) {
-        getMainActivity().pager.currentItem = 2
+        getMainActivity().binding.pager.currentItem = 2
         step = data.getInt("step")
         getFAQs()
     }
@@ -96,12 +98,12 @@ class FAQFragment : BaseFragment(), OnFAQsListingListener, BaseRecyclerAdaper.On
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        // Inflate the layout for this fragment
-        return inflater.inflate(R.layout.fragment_faq, container, false)
+        _binding = FragmentFaqBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        SLeekUI.initRecyclerView(activity,rv, true)
+        SLeekUI.initRecyclerView(activity,binding.rv, true)
         getFAQs()
     }
 

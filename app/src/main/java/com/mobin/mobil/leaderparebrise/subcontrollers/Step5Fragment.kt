@@ -1,15 +1,15 @@
 package com.mobin.mobil.leaderparebrise.subcontrollers
 
 import android.os.Bundle
-import android.support.v4.app.Fragment
+import androidx.fragment.app.Fragment
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.leaderparebrise.R
+import com.leaderparebrise.databinding.AdapterStepsBinding
 import com.mobin.mobil.leaderparebrise.controllers.JobDetailActivity
 import com.mobin.mobil.leaderparebrise.helpers.AppPersistence
-import kotlinx.android.synthetic.main.adapter_steps.*
 
 
 /**
@@ -18,6 +18,10 @@ import kotlinx.android.synthetic.main.adapter_steps.*
  * create an instance of this fragment.
  */
 class Step5Fragment : BaseFragment() {
+
+    private var _binding: AdapterStepsBinding? = null
+    private val binding get() = _binding!!
+
     override fun update(data: Bundle) {
         TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
     }
@@ -27,16 +31,16 @@ class Step5Fragment : BaseFragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-
-        return inflater.inflate(R.layout.adapter_steps, container, false)
+        _binding = AdapterStepsBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
-        name.setText(R.string.step5)
-        name.setBackgroundColor(resources.getColor(R.color.red))
-        help.visibility = View.GONE
-        no.text = "4"
+        binding.name.setText(R.string.step5)
+        binding.name.setBackgroundColor(resources.getColor(R.color.red))
+        binding.help.visibility = View.GONE
+        binding.no.text = "4"
 
 //        view.setOnTouchListener { _, _ ->
 //            view.isEnabled = false
@@ -45,7 +49,7 @@ class Step5Fragment : BaseFragment() {
 //            getJobDetailActivity().hitStepsApi(3, null)
 //            true
 //        }
-        root.getChildAt(1).setOnClickListener(object : View.OnClickListener {
+        binding.root.getChildAt(1).setOnClickListener(object : View.OnClickListener {
 
             override fun onClick(p0: View?)
             {
@@ -81,14 +85,14 @@ class Step5Fragment : BaseFragment() {
 
             }
         })
-        help.setOnClickListener {
+        binding.help.setOnClickListener {
             val data = Bundle()
             data.putInt("step", 5)
             BaseFragment.faq?.update(data)
             getJobDetailActivity().onBackPressed()
         }
 
-        root.getChildAt(1).isEnabled = disableFinalStep()
+        binding.root.getChildAt(1).isEnabled = disableFinalStep()
 
 
     }

@@ -7,7 +7,7 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.IBinder
-import android.support.v4.app.ActivityCompat
+import androidx.core.app.ActivityCompat
 import android.util.Log
 import com.google.android.gms.common.ConnectionResult
 import com.google.android.gms.common.api.GoogleApiClient
@@ -120,7 +120,7 @@ class LocationFetcher : Service(), GoogleApiClient.ConnectionCallbacks, GoogleAp
 //                Util.currentLongitude = User.lng
 //            }
 
-            APIMobil.sendLocation(location.lastLocation!!.latitude, location.lastLocation.longitude)
+            APIMobil.sendLocation(location.lastLocation!!.latitude, location.lastLocation!!.longitude)
             Handler().postDelayed({
                 startLocationUpdate()
             }, delay)
@@ -135,7 +135,7 @@ class LocationFetcher : Service(), GoogleApiClient.ConnectionCallbacks, GoogleAp
     //   private var location: LocationResult? = null
     private val locationCallback = object : LocationCallback() {
 
-        override fun onLocationResult(locationResult: LocationResult?)
+        override fun onLocationResult(locationResult: LocationResult)
         {
             //  location = locationResult
             sendLocation(locationResult)

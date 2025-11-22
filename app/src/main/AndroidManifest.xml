@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.leaderparebrise">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -10,6 +16,7 @@
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.CALL_PHONE" />
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:allowBackup="true"
@@ -27,13 +34,9 @@
             android:name="io.fabric.ApiKey"
             android:value="8d28985df46b58178d562c39236c0d3a593b04d1" />
 
-        <!--<meta-data-->
-            <!--android:name="io.fabric.ApiKey"-->
-            <!--android:value="8d28985df46b58178d562c39236c0d3a593b04d1"-->
-            <!--/>-->
-
         <activity
             android:name="com.mobin.mobil.leaderparebrise.controllers.SplashActivity"
+            android:exported="true"
             android:screenOrientation="portrait">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -43,6 +46,7 @@
         </activity>
         <activity
             android:name="com.mobin.mobil.leaderparebrise.controllers.LoginActivity"
+            android:exported="true"
             android:windowSoftInputMode="adjustResize"
             android:screenOrientation="portrait">
             <intent-filter>
@@ -72,13 +76,14 @@
             android:enabled="true" />
         <!--android:exported="false"-->
 
-        <activity android:name="com.mobin.mobil.leaderparebrise.controllers.MainActivity">
+        <activity android:name="com.mobin.mobil.leaderparebrise.controllers.MainActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="mainK" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
-        <activity android:name="com.mobin.mobil.leaderparebrise.controllers.WebviewActivity">
+        <activity android:name="com.mobin.mobil.leaderparebrise.controllers.WebviewActivity" android:exported="true">
             <intent-filter>
                 <action android:name="mainK" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -86,10 +91,8 @@
         </activity>
 
 
-        <activity
-            android:name="com.theartofdev.edmodo.cropper.CropImageActivity"
-            android:theme="@style/Base.Theme.AppCompat" />
-        <activity android:name="com.mobin.mobil.leaderparebrise.gallaryclasses.CustomGalleryActivity" >
+        <activity android:name="com.mobin.mobil.leaderparebrise.gallaryclasses.CustomGalleryActivity"
+            android:exported="true">
             <intent-filter>
                 <action android:name="luminous.ACTION_PICK" />
                 <action android:name="luminous.ACTION_MULTIPLE_PICK" />
@@ -108,18 +111,16 @@
 
 
         <service
-            android:name="com.mobin.mobil.leaderparebrise.notifications.MyFirebaseMessagingService">
+            android:name="com.mobin.mobil.leaderparebrise.notifications.MyFirebaseMessagingService"
+            android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT"/>
             </intent-filter>
         </service>
 
-        <service android:name="com.mobin.mobil.leaderparebrise.notifications.MyFirebaseInstanceIDService">
-            <intent-filter>
-                <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
-            </intent-filter>
-        </service>
-
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="@string/default_notification_channel_id" />
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
             android:resource="@drawable/ic_launcher" />
@@ -130,7 +131,7 @@
             android:resource="@color/colorAccent" />
 
         <provider
-            android:name="android.support.v4.content.FileProvider"
+            android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.provider"
             android:exported="false"
             android:grantUriPermissions="true">

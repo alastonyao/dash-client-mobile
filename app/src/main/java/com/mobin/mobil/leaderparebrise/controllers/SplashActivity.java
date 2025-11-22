@@ -5,13 +5,10 @@ import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.Handler;
 import android.preference.PreferenceManager;
-import android.support.v7.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatActivity;
 
-import com.crashlytics.android.Crashlytics;
 import com.leaderparebrise.R;
 import com.mobin.mobil.leaderparebrise.helpers.AppPersistence;
-
-import io.fabric.sdk.android.Fabric;
 
 
 public class SplashActivity extends AppCompatActivity {

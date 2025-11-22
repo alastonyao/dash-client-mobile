@@ -4,34 +4,30 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.media.Ringtone;
 import android.media.RingtoneManager;
 import android.net.Uri;
-import android.support.v4.app.NotificationCompat;
-import android.support.v4.content.LocalBroadcastManager;
+import androidx.core.app.NotificationCompat;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
 import android.util.Log;
 
 import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 import com.leaderparebrise.R;
 import com.mobin.mobil.leaderparebrise.controllers.MainActivity;
+import com.mobin.mobil.leaderparebrise.utils.Util;
 
 public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
     private static final String TAG = MyFirebaseMessagingService.class.getSimpleName();
 
-    private NotificationUtils notificationUtils;
-   // NotificationsModel notification;
     @Override
     public void onMessageReceived(RemoteMessage remoteMessage)
     {
         Log.e(TAG, "From: " + remoteMessage.getFrom());
-
-        if (remoteMessage == null)
-            return;
-
 
         // Check if message contains a data payload.
         if (remoteMessage.getData().size() > 0)
@@ -40,10 +36,10 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
             //notification = NotificationUtils.parseNotification(remoteMessage.getData().toString());
 
             try {
-                String notification_type=remoteMessage.getData().get("notification_type");
+                String notification_type = remoteMessage.getData().get("notification_type");
+                if (notification_type == null) notification_type = "";
 
-                if(notification_type.equalsIgnoreCase("appointment"))
-                {
+                if(notification_type.equalsIgnoreCase("appointment")) {
                     String message=remoteMessage.getData().get("message");
 
                     if (! NotificationUtils.isAppIsInBackground(getApplicationContext()))
@@ -57,8 +53,7 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
                     {
                         ShowNotificationMaidRequest(getApplicationContext(), notification_type, message);
                     }
-                }else if(notification_type.equalsIgnoreCase("intervention"))
-                {
+                } else if(notification_type.equalsIgnoreCase("intervention")) {
                     String message=remoteMessage.getData().get("message");
 
                     if (! NotificationUtils.isAppIsInBackground(getApplicationContext()))
@@ -73,9 +68,8 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
                         ShowNotificationIntervationRequest(getApplicationContext(), notification_type, message);
                     }
 
-                }else
-                {
-                    ShowNotificationMaidRequest(getApplicationContext(), ""+getResources().getString(R.string.app_name), "Reçu une nouvelle intervention.");
+                } else {
+                    ShowNotificationMaidRequest(getApplicationContext(), getResources().getString(R.string.app_name), "Reçu une nouvelle intervention.");
                 }
 
 
@@ -85,6 +79,33 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         }
     }
 
+    @Override
+    public void onNewToken(String token) {
+        super.onNewToken(token);
+
+        // Saving reg id to shared preferences
+        storeRegIdInPref(token);
+
+        // sending reg id to your server
+        sendRegistrationToServer(token);
+
+        Intent registrationComplete = new Intent(Config.REGISTRATION_COMPLETE);
+        registrationComplete.putExtra("token", token);
+        LocalBroadcastManager.getInstance(this).sendBroadcast(registrationComplete);
+    }
+
+    private void sendRegistrationToServer(final String token) {
+        // sending gcm token to server
+        Log.e(TAG, "sendRegistrationToServer: " + token);
+        Util.GCM_ID=token;
+    }
+
+    private void storeRegIdInPref(String token) {
+        SharedPreferences pref = getApplicationContext().getSharedPreferences(Config.SHARED_PREF, 0);
+        SharedPreferences.Editor editor = pref.edit();
+        editor.putString("regId", token);
+        editor.commit();
+    }
 
     private void ShowNotificationMaidRequest(Context context, String strTitle, String strMessage)
     {
@@ -93,11 +114,11 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         //notificationIntent.putExtra(Constant.NotificationMessage, notification);
         notificationIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         int uniqueInt = (int) (System.currentTimeMillis() & 0xfffffff);
-        PendingIntent pendingIntent = PendingIntent.getActivity(context, uniqueInt, notificationIntent, PendingIntent.FLAG_ONE_SHOT);
+        PendingIntent pendingIntent = PendingIntent.getActivity(context, uniqueInt, notificationIntent, PendingIntent.FLAG_ONE_SHOT | PendingIntent.FLAG_IMMUTABLE);
         Uri defaultSoundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
         try {
-            NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(
-                    context).setSmallIcon(R.drawable.ic_launcher).setLargeIcon(bitmap)
+            NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(context, getString(R.string.default_notification_channel_id))
+                    .setSmallIcon(R.drawable.ic_launcher).setLargeIcon(bitmap)
                     .setContentTitle(""+strTitle)
                     .setContentText(""+strMessage)
                     .setAutoCancel(true).setSound(defaultSoundUri)
@@ -117,11 +138,11 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         //notificationIntent.putExtra(Constant.NotificationMessage, notification);
         notificationIntent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         int uniqueInt = (int) (System.currentTimeMillis() & 0xfffffff);
-        PendingIntent pendingIntent = PendingIntent.getActivity(context, uniqueInt, notificationIntent, PendingIntent.FLAG_ONE_SHOT);
+        PendingIntent pendingIntent = PendingIntent.getActivity(context, uniqueInt, notificationIntent, PendingIntent.FLAG_ONE_SHOT | PendingIntent.FLAG_IMMUTABLE);
         Uri defaultSoundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
         try {
-            NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(
-                    context).setSmallIcon(R.drawable.ic_launcher).setLargeIcon(bitmap)
+            NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(context, getString(R.string.default_notification_channel_id))
+                    .setSmallIcon(R.drawable.ic_launcher).setLargeIcon(bitmap)
                     .setContentTitle(""+strTitle)
                     .setContentText(""+strMessage)
                     .setAutoCancel(true).setSound(defaultSoundUri)

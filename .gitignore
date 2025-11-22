@@ -8,6 +8,9 @@
 # Java class files
 *.class
 
+# Ignore backup files created by editors
+*~
+
 # Generated files
 bin/
 gen/

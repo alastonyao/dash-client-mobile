@@ -1,6 +1,6 @@
 package com.mobin.mobil.leaderparebrise.adapters;
 
-import android.support.v7.widget.RecyclerView;
+import androidx.recyclerview.widget.RecyclerView;
 
 /**
  * Created by macbook on 23/11/2017.

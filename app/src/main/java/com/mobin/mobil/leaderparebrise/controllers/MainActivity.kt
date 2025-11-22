@@ -4,34 +4,27 @@ import android.Manifest
 import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
-import android.support.design.widget.TabLayout
-import android.support.v4.app.ActivityCompat
 import android.util.Log
 import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.core.app.ActivityCompat
+import androidx.core.view.WindowCompat
+import com.google.android.material.tabs.TabLayout
 import com.leaderparebrise.R
+import com.leaderparebrise.databinding.ActivityMainBinding
+import com.leaderparebrise.databinding.BottomBarBinding
 import com.mobin.mobil.leaderparebrise.adapters.TabsAdapter
 import com.mobin.mobil.leaderparebrise.helpers.ExceptionDealer
 import com.mobin.mobil.leaderparebrise.location.LocationFetcher
 import com.mobin.mobil.leaderparebrise.model.PlumberCalendar
 import com.mobin.mobil.leaderparebrise.utils.Util
-import kotlinx.android.synthetic.main.activity_main.*
-import kotlinx.android.synthetic.main.bottom_bar.*
-import java.util.*
-import android.R.attr.versionCode
-import android.app.AlertDialog
-import android.content.DialogInterface
-import android.content.pm.PackageInfo
-import android.net.Uri
-import com.crashlytics.android.Crashlytics
-import com.mobin.mobil.leaderparebrise.helpers.AppPersistence
-import io.fabric.sdk.android.Fabric
-import java.io.File
 
 
 class MainActivity : BaseActivity(), View.OnClickListener {
 
+    lateinit var binding: ActivityMainBinding
+    lateinit var bottomBinding: BottomBarBinding
     lateinit var tabLayout: TabLayout
     lateinit var tab: TabLayout.Tab
 
@@ -48,53 +41,53 @@ class MainActivity : BaseActivity(), View.OnClickListener {
     //val menu_list = ArrayList<String>()
 
     internal var PERMISSION_ALL = 1
-    internal var PERMISSIONS = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.CALL_PHONE, Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.CAMERA)
+    internal var PERMISSIONS = arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.CALL_PHONE, Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.CAMERA, Manifest.permission.POST_NOTIFICATIONS)
 
     val userTabIconsHover = intArrayOf(R.drawable.calender_h, R.drawable.map_h, R.drawable.faq_h, R.drawable.profile_h)
     val userTabIcons = intArrayOf(R.drawable.calender_white, R.drawable.map_white, R.drawable.faq_white, R.drawable.profile_white)
 
     override fun onClick(p0: View?) {
         when (p0?.id) {
-            home.id -> {
-                pager.currentItem = 0
-                home.setImageResource(R.drawable.calender_hb)
-                map.setImageResource(R.drawable.map_white)
-                faq.setImageResource(R.drawable.faq_white)
-                profile.setImageResource(R.drawable.profile_white)
+            bottomBinding.home.id -> {
+                binding.pager.currentItem = 0
+                bottomBinding.home.setImageResource(R.drawable.calender_hb)
+                bottomBinding.map.setImageResource(R.drawable.map_white)
+                bottomBinding.faq.setImageResource(R.drawable.faq_white)
+                bottomBinding.profile.setImageResource(R.drawable.profile_white)
                 tvCalender?.setTextColor(Color.parseColor("#4183D2"))
                 tvMap?.setTextColor(Color.parseColor("#ffffff"))
                 tvFAQ?.setTextColor(Color.parseColor("#ffffff"))
                 tvProfile?.setTextColor(Color.parseColor("#ffffff"))
             }
-            faq.id -> {
-                pager.currentItem = 2
-                home.setImageResource(R.drawable.calender_white)
-                map.setImageResource(R.drawable.map_white)
-                faq.setImageResource(R.drawable.faqs_hb)
-                profile.setImageResource(R.drawable.profile_white)
+            bottomBinding.faq.id -> {
+                binding.pager.currentItem = 2
+                bottomBinding.home.setImageResource(R.drawable.calender_white)
+                bottomBinding.map.setImageResource(R.drawable.map_white)
+                bottomBinding.faq.setImageResource(R.drawable.faqs_hb)
+                bottomBinding.profile.setImageResource(R.drawable.profile_white)
                 tvCalender?.setTextColor(Color.parseColor("#ffffff"))
                 tvMap?.setTextColor(Color.parseColor("#ffffff"))
                 tvFAQ?.setTextColor(Color.parseColor("#4183D2"))
                 tvProfile?.setTextColor(Color.parseColor("#ffffff"))
 
             }
-            profile.id -> {
-                pager.currentItem = 3
-                home.setImageResource(R.drawable.calender_white)
-                map.setImageResource(R.drawable.map_white)
-                faq.setImageResource(R.drawable.faq_white)
-                profile.setImageResource(R.drawable.profile_hb)
+            bottomBinding.profile.id -> {
+                binding.pager.currentItem = 3
+                bottomBinding.home.setImageResource(R.drawable.calender_white)
+                bottomBinding.map.setImageResource(R.drawable.map_white)
+                bottomBinding.faq.setImageResource(R.drawable.faq_white)
+                bottomBinding.profile.setImageResource(R.drawable.profile_hb)
                 tvCalender?.setTextColor(Color.parseColor("#ffffff"))
                 tvMap?.setTextColor(Color.parseColor("#ffffff"))
                 tvFAQ?.setTextColor(Color.parseColor("#ffffff"))
                 tvProfile?.setTextColor(Color.parseColor("#4183D2"))
             }
-            map.id -> {
-                pager.currentItem = 1
-                home.setImageResource(R.drawable.calender_white)
-                map.setImageResource(R.drawable.map_hb)
-                faq.setImageResource(R.drawable.faq_white)
-                profile.setImageResource(R.drawable.profile_white)
+            bottomBinding.map.id -> {
+                binding.pager.currentItem = 1
+                bottomBinding.home.setImageResource(R.drawable.calender_white)
+                bottomBinding.map.setImageResource(R.drawable.map_hb)
+                bottomBinding.faq.setImageResource(R.drawable.faq_white)
+                bottomBinding.profile.setImageResource(R.drawable.profile_white)
                 tvCalender?.setTextColor(Color.parseColor("#ffffff"))
                 tvMap?.setTextColor(Color.parseColor("#4183D2"))
                 tvFAQ?.setTextColor(Color.parseColor("#ffffff"))
@@ -128,14 +121,14 @@ class MainActivity : BaseActivity(), View.OnClickListener {
     var list: MutableList<PlumberCalendar> = ArrayList()
     override fun setEvents()
     {
-        pager.adapter = TabsAdapter(supportFragmentManager)
+        binding.pager.adapter = TabsAdapter(supportFragmentManager)
         //pager.offscreenPageLimit = 4
-        pager.setPagingEnabled(false) // view pager swipe disable (Custom View Pager)
+        binding.pager.setPagingEnabled(false) // view pager swipe disable (Custom View Pager)
 
-        home.setOnClickListener(this)
-        faq.setOnClickListener(this)
-        profile.setOnClickListener(this)
-        map.setOnClickListener(this)
+        bottomBinding.home.setOnClickListener(this)
+        bottomBinding.faq.setOnClickListener(this)
+        bottomBinding.profile.setOnClickListener(this)
+        bottomBinding.map.setOnClickListener(this)
 
         if (hasLocationPermission(this))
         {
@@ -147,10 +140,15 @@ class MainActivity : BaseActivity(), View.OnClickListener {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         Thread.setDefaultUncaughtExceptionHandler(ExceptionDealer())
-        setContentView(R.layout.activity_main)
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        bottomBinding = BottomBarBinding.bind(findViewById(R.id.bottomBarInclude))
+
         super.onCreate(savedInstanceState)
+
         Log.d("MainActivity","onCreate");
-        Fabric.with(this, Crashlytics())
+//        Fabric.with(this, Crashlytics())
 
         fetchLocation()
 
@@ -160,11 +158,11 @@ class MainActivity : BaseActivity(), View.OnClickListener {
         tvProfile = findViewById<TextView>(R.id.tvProfile) as TextView
         Util.linToastView = findViewById<LinearLayout>(R.id.linToastView) as LinearLayout
 
-        if (pager.currentItem == 0) {
-            home.setImageResource(R.drawable.calender_hb)
-            map.setImageResource(R.drawable.map_white)
-            faq.setImageResource(R.drawable.faq_white)
-            profile.setImageResource(R.drawable.profile_white)
+        if (binding.pager.currentItem == 0) {
+            bottomBinding.home.setImageResource(R.drawable.calender_hb)
+            bottomBinding.map.setImageResource(R.drawable.map_white)
+            bottomBinding.faq.setImageResource(R.drawable.faq_white)
+            bottomBinding.profile.setImageResource(R.drawable.profile_white)
             tvCalender?.setTextColor(Color.parseColor("#4183D2"))
             tvMap?.setTextColor(Color.parseColor("#ffffff"))
             tvFAQ?.setTextColor(Color.parseColor("#ffffff"))
@@ -190,10 +188,10 @@ class MainActivity : BaseActivity(), View.OnClickListener {
 
 
         tabLayout.addOnTabSelectedListener(
-                object : TabLayout.ViewPagerOnTabSelectedListener(pager) {
+                object : TabLayout.ViewPagerOnTabSelectedListener(binding.pager) {
                     override fun onTabSelected(tab: TabLayout.Tab)
                     {
-                        pager.currentItem = tab.position
+                        binding.pager.currentItem = tab.position
 
                        /* val editor = prefUpdate.edit()
                         editor.putInt(AppConstants.SELECTED_TAB_MAIN, tab.position)
@@ -226,7 +224,7 @@ class MainActivity : BaseActivity(), View.OnClickListener {
                     }
 
                     override fun onTabUnselected(tab: TabLayout.Tab?) {
-                        pager.currentItem = tab!!.position//
+                        binding.pager.currentItem = tab!!.position//
 
                         if (tab.position == 0) {
                             tabLayout.getTabAt(0)?.setIcon(userTabIconsHover[0])
@@ -253,7 +251,7 @@ class MainActivity : BaseActivity(), View.OnClickListener {
                     }
 
                     override fun onTabReselected(tab: TabLayout.Tab?) {
-                        pager.currentItem = tab!!.position
+                        binding.pager.currentItem = tab!!.position
                     }
                 })
 

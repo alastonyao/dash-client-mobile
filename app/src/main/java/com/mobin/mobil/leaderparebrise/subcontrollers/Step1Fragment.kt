@@ -4,15 +4,15 @@ package com.mobin.mobil.leaderparebrise.subcontrollers
 import android.app.AlertDialog
 import android.content.DialogInterface
 import android.os.Bundle
-import android.support.v4.app.Fragment
+import androidx.fragment.app.Fragment
 import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import com.leaderparebrise.R
+import com.leaderparebrise.databinding.AdapterStepsBinding
 import com.mobin.mobil.leaderparebrise.controllers.JobDetailActivity
-import kotlinx.android.synthetic.main.adapter_steps.*
 
 
 /**
@@ -21,6 +21,10 @@ import kotlinx.android.synthetic.main.adapter_steps.*
  * create an instance of this fragment.
  */
 class Step1Fragment : BaseFragment() {
+
+    private var _binding: AdapterStepsBinding? = null
+    private val binding get() = _binding!!
+
     override fun update(data: Bundle) {
         TODO("not implemented") //To change body of created functions use File | Settings | File Templates.
     }
@@ -30,20 +34,21 @@ class Step1Fragment : BaseFragment() {
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View?
     {
-        return inflater.inflate(R.layout.adapter_steps, container, false)
+        _binding = AdapterStepsBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
 
-        name.setText(R.string.step1)
-        help.visibility = View.INVISIBLE
-        no.text = "1"
+        binding.name.setText(R.string.step1)
+        binding.help.visibility = View.INVISIBLE
+        binding.no.text = "1"
 
         val step1 = Integer.parseInt(JobDetailActivity.plumberJobs.getCurrent_steps()) //current_steps=0
         if (step1 > 0)
         {
-            root.getChildAt(1).setEnabled(false);
+            binding.root.getChildAt(1).setEnabled(false);
             //root.getChildAt(1).setOnClickListener(null);
         }
 
@@ -54,7 +59,7 @@ class Step1Fragment : BaseFragment() {
 //            getJobDetailActivity().hitStepsApi(1, null)
 //            true
 //        }
-        root.getChildAt(1).setOnClickListener(object : View.OnClickListener
+        binding.root.getChildAt(1).setOnClickListener(object : View.OnClickListener
         {
             override fun onClick(p0: View?)
             {
@@ -72,7 +77,7 @@ class Step1Fragment : BaseFragment() {
                                 {
                                     dialog1, id ->
                                     val s = resources.getString(R.string.step1)+ "..."
-                                    name.text = s
+                                    binding.name.text = s
 
                                     getJobDetailActivity().hitStepsApi(1)
                                     p0!!.isEnabled = false
@@ -99,7 +104,7 @@ class Step1Fragment : BaseFragment() {
                                 {
                                     dialog1, id ->
                                     val s = getString(R.string.step1) + "..."
-                                    name.text = s
+                                    binding.name.text = s
 
                                     getJobDetailActivity().hitStepsApi(1)
                                     p0!!.isEnabled = false

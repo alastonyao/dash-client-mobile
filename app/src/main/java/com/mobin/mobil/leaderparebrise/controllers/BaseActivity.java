@@ -22,12 +22,15 @@ import android.os.Environment;
 import android.os.Handler;
 import android.preference.PreferenceManager;
 import android.provider.Settings;
-import android.support.annotation.Nullable;
-import android.support.v4.app.ActivityCompat;
-import android.support.v4.app.Fragment;
-import android.support.v4.content.FileProvider;
-import android.support.v4.content.LocalBroadcastManager;
-import android.support.v7.app.AppCompatActivity;
+
+import androidx.annotation.Nullable;
+import androidx.core.app.ActivityCompat;
+import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
+import androidx.core.content.FileProvider;
+import androidx.localbroadcastmanager.content.LocalBroadcastManager;
+import androidx.appcompat.app.AppCompatActivity;
+
 import android.text.Html;
 import android.util.DisplayMetrics;
 import android.util.Log;
@@ -36,6 +39,7 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+
 import com.google.android.gms.common.api.GoogleApiClient;
 import com.google.android.gms.location.LocationServices;
 import com.google.android.gms.maps.OnMapReadyCallback;
@@ -58,7 +62,9 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.URL;
 import java.net.URLConnection;
+
 import retrofit2.Response;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
@@ -69,13 +75,13 @@ import java.net.URL;
  * Created by macbook on 22/11/2017.
  */
 
-public abstract class BaseActivity extends AppCompatActivity implements OnApplicationVersionListener,OnTermCondition1Listener {
+public abstract class BaseActivity extends AppCompatActivity implements OnApplicationVersionListener, OnTermCondition1Listener {
 
     public static boolean isVisible = false;
     public final static int REQUEST_CODE = 1234;
     public static final int READ_WRITE_STORAGE = 52;
     private ProgressDialog mProgressDialog;
-   // public static Activity basActivi;
+    // public static Activity basActivi;
 
     ProgressBar pb;
     Dialog dialog;
@@ -95,6 +101,8 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
     File file;
 
     public SharedPreferences prefUpdate;
+
+    private boolean overlayDialogShown = false;
 
     public static synchronized GoogleApiClient buildGoogleApiClient(Context context, GoogleApiClient.ConnectionCallbacks callbacks, GoogleApiClient.OnConnectionFailedListener connectionFailedListener) {
         //   Toast.makeText(this,"buildGoogleApiClient",Toast.LENGTH_SHORT).show();
@@ -118,8 +126,7 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
 
     public static boolean hasLocationPermission(BaseActivity baseActivity) {
         boolean permission = true;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M)
-        {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             permission = ActivityCompat.checkSelfPermission(baseActivity, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
                     && ActivityCompat.checkSelfPermission(baseActivity, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED;
             if (!permission) {
@@ -179,7 +186,7 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        prefUpdate= PreferenceManager.getDefaultSharedPreferences(BaseActivity.this);
+        prefUpdate = PreferenceManager.getDefaultSharedPreferences(BaseActivity.this);
 
         initViews();
         setEvents();
@@ -187,12 +194,10 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
         try {
             DisplayMetrics displayMetrics = new DisplayMetrics();
             getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
-            Util.screenWidth = (displayMetrics.widthPixels)/7;
+            Util.screenWidth = (displayMetrics.widthPixels) / 7;
             int height = displayMetrics.heightPixels;
-        }catch (Exception e)
-        {
+        } catch (Exception e) {
         }
-
 
 
         mRegistrationBroadcastReceiver = new BroadcastReceiver() {
@@ -201,22 +206,18 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
 
                 playNotificationSound(context);
                 // checking for type intent filter
-                if (intent.getAction().equals(Config.APPOINTMENT_NOTIFICATION))
-                {
+                if (intent.getAction().equals(Config.APPOINTMENT_NOTIFICATION)) {
                     final String notification_type = intent.getStringExtra("notification_type");
                     final String message = intent.getStringExtra("message");
 
-                    if (notification_type != null && ! notification_type.equalsIgnoreCase(""))
-                    {
+                    if (notification_type != null && !notification_type.equalsIgnoreCase("")) {
                         AlertDialog.Builder builder = new AlertDialog.Builder(BaseActivity.this);
-                        builder.setTitle(""+getResources().getString(R.string.app_name));
-                        builder.setMessage(""+message);
+                        builder.setTitle("" + getResources().getString(R.string.app_name));
+                        builder.setMessage("" + message);
                         builder.setCancelable(true);
-                        builder.setNeutralButton("OK", new DialogInterface.OnClickListener()
-                        {
+                        builder.setNeutralButton("OK", new DialogInterface.OnClickListener() {
                             @Override
-                            public void onClick(DialogInterface dialog, int which)
-                            {
+                            public void onClick(DialogInterface dialog, int which) {
                                 dialog.dismiss();
                             }
                         });
@@ -225,22 +226,18 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
                     }
                     FirebaseMessaging.getInstance().subscribeToTopic(Config.TOPIC_GLOBAL);
 
-                }else if (intent.getAction().equals(Config.INTERVATION_NOTIFICATION))
-                {
+                } else if (intent.getAction().equals(Config.INTERVATION_NOTIFICATION)) {
                     final String notification_type = intent.getStringExtra("notification_type");
                     final String message = intent.getStringExtra("message");
 
-                    if (notification_type != null && ! notification_type.equalsIgnoreCase(""))
-                    {
+                    if (notification_type != null && !notification_type.equalsIgnoreCase("")) {
                         AlertDialog.Builder builder = new AlertDialog.Builder(BaseActivity.this);
-                        builder.setTitle(""+getResources().getString(R.string.app_name));
-                        builder.setMessage(""+message);
+                        builder.setTitle("" + getResources().getString(R.string.app_name));
+                        builder.setMessage("" + message);
                         builder.setCancelable(true);
-                        builder.setNeutralButton("OK", new DialogInterface.OnClickListener()
-                        {
+                        builder.setNeutralButton("OK", new DialogInterface.OnClickListener() {
                             @Override
-                            public void onClick(DialogInterface dialog, int which)
-                            {
+                            public void onClick(DialogInterface dialog, int which) {
                                 dialog.dismiss();
                             }
                         });
@@ -254,8 +251,7 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
         };
 
 
-        if(Util.isNetworkAvailable(BaseActivity.this))
-        {
+        if (Util.isNetworkAvailable(BaseActivity.this)) {
             APIMobil.getApplicationVersion(BaseActivity.this);
 
             APIMobil.getTeamsConditionsNew(BaseActivity.this);
@@ -263,7 +259,6 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
         }
 
     }
-
 
 
     public void playNotificationSound(Context context) {
@@ -277,12 +272,10 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
     }
 
 
-
-
     @Override
     protected void onRestart() {
 
-        Log.d("BaseActivity","onRestart");
+        Log.d("BaseActivity", "onRestart");
 
         //basActivi=BaseActivity.this;
         //checkLocation(BaseActivity.this);
@@ -295,36 +288,41 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
     protected void onResume() {
         super.onResume();
 
-        Log.d("BaseActivity","onResume");
+        Log.d("BaseActivity", "onResume");
         setVisible(true);
 
-        if (Build.VERSION.SDK_INT >= 23 && !Settings.canDrawOverlays(this))
-        {
-            AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(BaseActivity.this);
-            alertDialogBuilder.setTitle(BaseActivity.this.getResources().getString(R.string.app_name))
-                    .setMessage("Paramétrage de l'écran de superposition")
-                    .setCancelable(false)
-                    .setPositiveButton("Paramètres", new DialogInterface.OnClickListener()
-                    {
-                        public void onClick(DialogInterface dialog, int id) {
-                            Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION,Uri.parse("package:" +getApplicationContext().getPackageName()));
-                            startActivityForResult(intent, REQUEST_CODE);
-                        }
-                    });
+        if (Build.VERSION.SDK_INT >= 23 && !Settings.canDrawOverlays(this)) {
+            if (!overlayDialogShown) {
+                overlayDialogShown = true;
 
-            AlertDialog alertDialog = alertDialogBuilder.create();
-            alertDialog.show();
+                AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(BaseActivity.this);
+                alertDialogBuilder.setTitle(BaseActivity.this.getResources().getString(R.string.app_name))
+                        .setMessage("Paramétrage de l'écran de superposition")
+                        .setCancelable(false)
+                        .setPositiveButton("Paramètres", new DialogInterface.OnClickListener() {
+                            public void onClick(DialogInterface dialog, int id) {
+                                dialog.dismiss();
+                                overlayDialogShown = false;
+
+                                Intent intent = new Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.fromParts("package", getApplicationContext().getPackageName(), null));
+                                startActivityForResult(intent, REQUEST_CODE);
+                            }
+                        });
+
+                AlertDialog alertDialog = alertDialogBuilder.create();
+                alertDialog.show();
+            }
         } else {
             Start();
         }
 
         // register GCM registration complete receiver
-        LocalBroadcastManager.getInstance(this).registerReceiver(mRegistrationBroadcastReceiver,new IntentFilter(Config.REGISTRATION_COMPLETE));
+        LocalBroadcastManager.getInstance(this).registerReceiver(mRegistrationBroadcastReceiver, new IntentFilter(Config.REGISTRATION_COMPLETE));
 
         // register new push message receiver
         // by doing this, the activity will be notified each time a new message arrives
-        LocalBroadcastManager.getInstance(this).registerReceiver(mRegistrationBroadcastReceiver,new IntentFilter(Config.APPOINTMENT_NOTIFICATION));
-        LocalBroadcastManager.getInstance(this).registerReceiver(mRegistrationBroadcastReceiver,new IntentFilter(Config.INTERVATION_NOTIFICATION));
+        LocalBroadcastManager.getInstance(this).registerReceiver(mRegistrationBroadcastReceiver, new IntentFilter(Config.APPOINTMENT_NOTIFICATION));
+        LocalBroadcastManager.getInstance(this).registerReceiver(mRegistrationBroadcastReceiver, new IntentFilter(Config.INTERVATION_NOTIFICATION));
         NotificationUtils.clearNotifications(getApplicationContext());
 
     }
@@ -333,7 +331,7 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
     public void onPause() {
         super.onPause();
         LocalBroadcastManager.getInstance(this).unregisterReceiver(mRegistrationBroadcastReceiver);
-        Log.d("BaseActivity","onPause");
+        Log.d("BaseActivity", "onPause");
         setVisible(false);
 
         Stop();
@@ -344,34 +342,30 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
         super.onActivityResult(requestCode, resultCode, data);
 
         if (requestCode == REQUEST_CODE) {
-            if (Settings.canDrawOverlays(this))
-            {
+            if (Settings.canDrawOverlays(this)) {
                 Start();
             }
         }
     }
 
 
-    public void Start()
-    {
-        startService(new Intent(BaseActivity.this , ToastService.class));
+    public void Start() {
+        startService(new Intent(BaseActivity.this, ToastService.class));
     }
 
-    public void Stop()
-    {
-        stopService(new Intent(BaseActivity.this , ToastService.class));
+    public void Stop() {
+        stopService(new Intent(BaseActivity.this, ToastService.class));
     }
 
 
     @Override
-    public void onSuccessReceivedTeamsConditions(Response<TeamCondition1> response)
-    {
+    public void onSuccessReceivedTeamsConditions(Response<TeamCondition1> response) {
         TeamCondition1 beenTeamsCon = response.body();
 
-        String strCondions=beenTeamsCon.getContent().getRendered().toString();
+        String strCondions = beenTeamsCon.getContent().getRendered().toString();
 
-        SharedPreferences.Editor editor=prefUpdate.edit();
-        editor.putString("str_teams_conditions",strCondions);
+        SharedPreferences.Editor editor = prefUpdate.edit();
+        editor.putString("str_teams_conditions", strCondions);
         editor.commit();
 
         //textContains.setText(Html.fromHtml(strCondions));
@@ -379,29 +373,28 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
     }
 
     @Override
-    public void onFailedTeamsConditions(String error)
-    {
+    public void onFailedTeamsConditions(String error) {
 
     }
 
     /**
      * Background Async Task to download file
-     * */
+     */
     class DownloadFileFromURL extends AsyncTask<String, String, String> {
 
         /**
          * Before starting background thread
          * Show Progress Bar Dialog
-         * */
+         */
         @Override
         protected void onPreExecute() {
             super.onPreExecute();
-           // showDialog(progress_bar_type);
+            // showDialog(progress_bar_type);
         }
 
         /**
          * Downloading file in background thread
-         * */
+         */
         @Override
         protected String doInBackground(String... f_url) {
             int count;
@@ -415,10 +408,10 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
                 // download the file
                 InputStream input = new BufferedInputStream(url.openStream(), 8192);
 
-                String strURL=url.toString();
-                String fileName = strURL.substring(strURL.lastIndexOf('/')+1, strURL.length());
+                String strURL = url.toString();
+                String fileName = strURL.substring(strURL.lastIndexOf('/') + 1, strURL.length());
                 File SDCardRoot = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS); //External Storage path Download
-                file = new File(SDCardRoot,""+fileName);//mobileparebriseds.apk
+                file = new File(SDCardRoot, "" + fileName);//mobileparebriseds.apk
 
                 FileOutputStream fileOutput = new FileOutputStream(file);
 
@@ -426,7 +419,7 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
                 byte[] buffer = new byte[1024];
                 int bufferLength = 0;
 
-                while ( (bufferLength = input.read(buffer)) > 0 ) {
+                while ((bufferLength = input.read(buffer)) > 0) {
                     fileOutput.write(buffer, 0, bufferLength);
                     downloadedSize += bufferLength;
                     // update the progressbar //
@@ -434,7 +427,7 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
                         public void run() {
                             //pb.setProgress(downloadedSize);
                             //float per = ((float)downloadedSize/totalSize) * 100;
-                            publishProgress(""+(int)((downloadedSize*100)/lenghtOfFile));
+                            publishProgress("" + (int) ((downloadedSize * 100) / lenghtOfFile));
                             //cur_val.setText("Downloaded " + downloadedSize + "KB / " + totalSize + "KB (" + (int)per + "%)" );
                         }
                     });
@@ -453,7 +446,7 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
 
         /**
          * Updating progress bar
-         * */
+         */
         protected void onProgressUpdate(String... progress) {
             // setting progress percentage
             //pDialog.setProgress(Integer.parseInt(progress[0]));
@@ -463,19 +456,17 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
         @Override
         protected void onPostExecute(String file_url) {
 
-            try
-            {
-                if (android.os.Build.VERSION.SDK_INT <= android.os.Build.VERSION_CODES.M)
-                {
-                    Log.d("BaseActivity","call if for app update");
+            try {
+                if (android.os.Build.VERSION.SDK_INT <= android.os.Build.VERSION_CODES.M) {
+                    Log.d("BaseActivity", "call if for app update");
                     // do something for phones running an SDK before lollipop
                     Intent intent = new Intent(Intent.ACTION_VIEW);
                     intent.setDataAndType(Uri.fromFile(file), "application/vnd.android.package-archive");
                     startActivity(intent);
                 } else {
-                    Log.d("BaseActivity","call else for app update");
+                    Log.d("BaseActivity", "call else for app update");
                     // Do something for lollipop and above versions
-                    Uri apkURI = FileProvider.getUriForFile( BaseActivity.this,BaseActivity.this.getApplicationContext().getPackageName() + ".provider", file);
+                    Uri apkURI = FileProvider.getUriForFile(BaseActivity.this, BaseActivity.this.getApplicationContext().getPackageName() + ".provider", file);
                     Intent install = new Intent(Intent.ACTION_VIEW);
                     install.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
                     install.setDataAndType(apkURI, "application/vnd.android.package-archive");
@@ -483,8 +474,7 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
                     BaseActivity.this.startActivity(install);
                 }
 
-            }catch (Exception e)
-            {
+            } catch (Exception e) {
                 e.printStackTrace();
             }
 
@@ -494,7 +484,7 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
 
     /**
      * Showing Dialog
-     * */
+     */
     @Override
     protected Dialog onCreateDialog(int id) {
         switch (id) {
@@ -518,23 +508,22 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
 
         AppVersionResponse appVersionResponse = response.body();
         //Float fromAPIAppVersion = Float.valueOf(appVersionResponse.getVersion());
-        String fromAPIAppVersion=appVersionResponse.getVersion().toString().trim();
+        String fromAPIAppVersion = appVersionResponse.getVersion().toString().trim();
         final String downloadPath = appVersionResponse.getApk();
-        Log.d("BaseActivity","res="+fromAPIAppVersion);
+        Log.d("BaseActivity", "res=" + fromAPIAppVersion);
 
 
         String currentAppVersionCode = "";
         try {
             PackageInfo pInfo = BaseActivity.this.getPackageManager().getPackageInfo(getPackageName(), 0);
             currentAppVersionCode = pInfo.versionName;
-            Log.d("Version Name","="+currentAppVersionCode);
+            Log.d("Version Name", "=" + currentAppVersionCode);
 
         } catch (PackageManager.NameNotFoundException e) {
             e.printStackTrace();
         }
 
-        if (!currentAppVersionCode.equalsIgnoreCase(fromAPIAppVersion))
-        {
+        if (!currentAppVersionCode.equalsIgnoreCase(fromAPIAppVersion)) {
             new DownloadFileFromURL().execute(downloadPath);
 
 //            AlertDialog.Builder alertDialogBuilder = new AlertDialog.Builder(BaseActivity.this);
@@ -551,18 +540,14 @@ public abstract class BaseActivity extends AppCompatActivity implements OnApplic
 //            AlertDialog alertDialog = alertDialogBuilder.create();
 //            alertDialog.show();
         } else {
-            Log.i("BaseActivity","Application is upto date.");
+            Log.i("BaseActivity", "Application is upto date.");
         }
     }
 
     @Override
     public void onFailed(String error) {
-        Log.d("BaseActivity","call fail");
+        Log.d("BaseActivity", "call fail");
     }
-
-
-
-
 
 
 }

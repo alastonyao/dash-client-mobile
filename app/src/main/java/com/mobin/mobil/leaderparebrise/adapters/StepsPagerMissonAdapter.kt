@@ -1,14 +1,14 @@
 package com.mobin.mobil.leaderparebrise.adapters
 
-import android.support.v4.app.Fragment
-import android.support.v4.app.FragmentManager
-import android.support.v4.app.FragmentPagerAdapter
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentManager
+import androidx.fragment.app.FragmentPagerAdapter
 import com.mobin.mobil.leaderparebrise.subcontrollers.*
 
 /**
  * Created by macbook on 27/12/2017.
  */
-class StepsPagerMissonAdapter(fm: FragmentManager?) : FragmentPagerAdapter(fm) {
+class StepsPagerMissonAdapter(fm: FragmentManager) : FragmentPagerAdapter(fm) {
 
 
     override fun getCount(): Int {

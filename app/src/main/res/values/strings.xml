@@ -4,7 +4,7 @@
     <string name="hint_name"> Identifiant </string>
     <string name="hint_password"> Mot de passe </string>
     <!--<string name="google_api_key">AIzaSyAGD5-zRbkrhfXHWubFghoCM1JX2jS4xAc</string>-->
-    <string name="google_android_map_api_key">AIzaSyAGD5-zRbkrhfXHWubFghoCM1JX2jS4xAc</string>
+    <string name="google_android_map_api_key">AIzaSyC_EdYJcwFTBCbrJikAij6GoKg3K3YI5vc</string>
     <string name="req_password">Demande </string>
     <string name="wrong_email">Email invalide</string>
     <string name="email_not_found"> Cet email n\'existe pas dans notre base de donn </string>
@@ -118,7 +118,7 @@
     <string name="new_password">Nouveau mot de passe</string>
     <string name="confirm_password">Confirmer mot de passe</string>
 
-    <string name="gps_network_not_enabled">Vos paramètres de localisation sont désactivés. \ Veuillez activer l'emplacement pour utiliser cette application.</string><!--Your Locations Settings is set to OFF.\nPlease Enable Location to use this app.-->
+    <string name="gps_network_not_enabled">Vos paramètres de localisation sont désactivés. Veuillez activer l\'emplacement pour utiliser cette application.</string><!--Your Locations Settings is set to OFF.\nPlease Enable Location to use this app.-->
     <string name="open_location_settings">Les paramètres de localisation</string><!--Location Settings-->
 
     <string name="Confirm_you_start_the_mission">Confirmez-vous commencer la mission?</string>
@@ -171,5 +171,5 @@
     <string name="please_enter_the_email_id">s\'il vous plaît entrer l\'email id.</string>
     <string name="Please_enter_password">S\'il vous plaît entrer mot de passe.</string>
     <string name="Please_check_your_internet_connection">Aucune connexion disponible</string>
-
+    <string name="default_notification_channel_id" translatable="false">default_notification_channel_id</string>
 </resources>

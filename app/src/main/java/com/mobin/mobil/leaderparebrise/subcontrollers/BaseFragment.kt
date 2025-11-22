@@ -1,7 +1,7 @@
 package com.mobin.mobil.leaderparebrise.subcontrollers
 
 import android.os.Bundle
-import android.support.v4.app.Fragment
+import androidx.fragment.app.Fragment
 import com.mobin.mobil.leaderparebrise.controllers.JobDetailActivity
 import com.mobin.mobil.leaderparebrise.controllers.JobDetailActivityMission
 import com.mobin.mobil.leaderparebrise.controllers.MainActivity

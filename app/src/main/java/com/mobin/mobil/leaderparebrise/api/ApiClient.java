@@ -18,7 +18,7 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public class ApiClient {
 
     //public static final String BASE_URL = "https://admin.leaderparebrise.fr/wp-json/";
-    private static final String BASE_URL = "https://dev.leaderparebrise.fr/wp-json/";
+    private static final String BASE_URL = "https://dash.centralparebrise.fr/wp-json/";
 
     private static Retrofit retrofit = null;
     static OkHttpClient httpClient = new OkHttpClient.Builder()
